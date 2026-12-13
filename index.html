@@ -441,6 +441,57 @@ display:flex;align-items:center;justify-content:center;gap:7px;
 }
 .memo-copy svg{width:17px;height:17px}
 .memo-copy:active{transform:translateY(1px)}
+/* ---------- teacher admin ---------- */
+.orders-head-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.orders-head-actions .refresh-btn{margin-left:0}
+.admin-btn{
+flex:none;border:1.5px solid rgba(255,176,58,.75);background:rgba(255,176,58,.12);
+color:#ffd9ae;border-radius:999px;min-height:44px;padding:9px 17px;font-weight:900;font-size:.94rem;
+display:inline-flex;align-items:center;gap:8px;
+}
+.admin-btn svg{width:18px;height:18px}
+.admin-btn.active{background:#ffb03a;border-color:#ffb03a;color:#3a2403}
+.admin-panel{
+background:rgba(255,255,255,.07);border:1.5px solid rgba(255,176,58,.55);
+border-radius:14px;padding:15px 16px;margin-bottom:14px;color:#eaf0fa;
+}
+.admin-panel[hidden],.admin-panel [hidden]{display:none}
+.admin-panel h3{margin:0;font-size:1.05rem;font-weight:900;color:#fff}
+.admin-panel p{margin:6px 0 0;color:#c9d8ef;font-size:.9rem;line-height:1.6}
+.admin-form{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap}
+.admin-form input{
+flex:1 1 190px;min-width:0;border:1.5px solid rgba(255,255,255,.35);border-radius:11px;
+background:#fff;color:#16233c;padding:10px 13px;min-height:46px;font-size:16px;
+}
+.admin-submit,.admin-logout-btn{
+flex:none;border:none;border-radius:11px;min-height:46px;padding:10px 20px;
+background:linear-gradient(120deg,var(--accent),var(--accent2));color:#fff;font-weight:900;
+}
+.admin-active-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.admin-active-row p{flex:1 1 220px;margin:0}
+.admin-active-row b{color:#ffb03a}
+.admin-msg{color:#ffc4b8!important;font-weight:800}
+.admin-msg:empty{display:none}
+.memo-admin{
+margin-top:10px;padding-top:11px;border-top:1.5px dashed rgba(38,48,74,.35);
+display:grid;gap:8px;
+}
+.memo-admin .admin-label{font-size:.78rem;font-weight:900;letter-spacing:.08em;color:rgba(38,48,74,.72)}
+.memo-admin select{
+width:100%;min-height:44px;border:1.5px solid rgba(38,48,74,.38);border-radius:10px;
+background:rgba(255,255,255,.68);color:#26304a;padding:9px 11px;font-size:16px;font-weight:700;
+}
+.admin-btn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.admin-close-btn,.admin-delete-btn{
+min-height:42px;border-radius:10px;font-weight:900;font-size:.92rem;
+background:rgba(255,255,255,.45);padding:9px 8px;
+}
+.admin-close-btn{border:1.5px solid #0e7a4f;color:#0b5c3a}
+.admin-delete-btn{border:1.5px solid #c2261b;color:#a11d15}
+.admin-delete-btn.armed{background:#c2261b;color:#fff}
+.admin-close-btn[disabled],.admin-delete-btn[disabled],.memo-admin select[disabled]{opacity:.55;cursor:default}
+.memo-admin .admin-note{font-size:.85rem;font-weight:700;color:rgba(38,48,74,.75);line-height:1.55}
+@media (max-width:560px){.orders-head-actions{margin-left:0}}
 .sheet-foot{box-shadow:0 -8px 20px rgba(13,33,63,.10)}
 .top-orders-btn{
 height:44px;border:none;border-radius:12px;padding:0 16px;flex:none;white-space:nowrap;
@@ -889,15 +940,38 @@ html,body{overflow-x:clip}
 </h2>
 <p class="sub">大家送出的訂單都貼在這裡，最新在最上面。</p>
 </div>
+<div class="orders-head-actions">
+<button type="button" class="admin-btn" id="admin-btn" aria-expanded="false" aria-controls="admin-panel">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+<span id="admin-btn-txt">老師管理</span>
+</button>
 <button type="button" class="refresh-btn" id="orders-refresh">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.5-6"/><path d="M21 3v5h-5"/></svg>
 重新整理
 </button>
 </div>
+</div>
+<div class="admin-panel" id="admin-panel" hidden>
+<div id="admin-login">
+<h3>老師管理</h3>
+<p>輸入管理密碼後，每張訂單卡會出現改狀態、結案與刪除按鈕。密碼只存在這次瀏覽（關閉分頁後需重新輸入），每次操作都會由後台驗證密碼，學生未輸入密碼看不到管理按鈕。</p>
+<form class="admin-form" id="admin-form">
+<input type="password" id="admin-password" placeholder="管理密碼" autocomplete="current-password" aria-label="管理密碼">
+<button type="submit" class="admin-submit">啟用管理</button>
+</form>
+</div>
+<div id="admin-active" hidden>
+<div class="admin-active-row">
+<p><b>管理模式已啟用。</b>在每張訂單卡下方可改狀態、按「結案」或刪除訂單；用完請登出，避免學生在這台裝置上操作。</p>
+<button type="button" class="admin-logout-btn" id="admin-logout">登出管理</button>
+</div>
+</div>
+<p class="admin-msg" id="admin-msg" role="status" aria-live="polite"></p>
+</div>
 <div class="orders-stats" id="orders-stats" hidden>
 <div class="stat-box"><div class="lbl">訂單總數</div><div class="val"><span id="stat-count">0</span> <span class="unit">筆</span></div></div>
 <div class="stat-box wide"><div class="lbl">總金額（不含運費稅金）</div><div class="val" id="stat-total">¥0</div><div class="sub" id="stat-twd">約 NT$0</div></div>
-<div class="stat-box"><div class="lbl">待確認</div><div class="val"><span id="stat-pending">0</span> <span class="unit">筆</span></div></div>
+<div class="stat-box"><div class="lbl">待處理</div><div class="val"><span id="stat-pending">0</span> <span class="unit">筆</span></div></div>
 </div>
 <div class="orders-tools" id="orders-tools" hidden>
 <div class="orders-search">
@@ -2604,6 +2678,12 @@ var ordersLoaded = false;
 var ordersLoading = false;
 var ordersStatusFilter = "全部";
 var ordersKeyword = "";
+/* 老師管理：密碼只存 sessionStorage（關閉分頁即清除），不寫死在頁面；
+   每次操作 POST 到 Apps Script 由後台驗證，學生未輸入密碼看不到管理按鈕 */
+var ADMIN_STATUSES = ["待確認","已下單","已付款","已到貨","已取貨結案","待分析"];
+var adminToken = "";
+try { adminToken = sessionStorage.getItem("droneAdminToken") || ""; } catch(e){ adminToken = ""; }
+function isAdmin(){ return !!adminToken; }
 
 function parseOrderTime(raw){
 /* 回傳 {text:"2026/12/13 22:09"（台灣時間）, ts:毫秒}，解析不到 text 用原字串 */
@@ -2670,14 +2750,18 @@ if(!isFinite(cny)) cny = 0;
 var twd = Number(o.totalTWD);
 if(cny > 0) twd = Math.round(cny * RATE);
 else if(!isFinite(twd) || twd <= 0) twd = 0;
-var t = parseOrderTime(o.time !== undefined ? o.time : (o.timestamp || o.timeText || ""));
+var rawTime = o.time !== undefined ? o.time : (o.timestamp || o.timeText || "");
+var t = parseOrderTime(rawTime);
 var lines = orderItemsLines(o.items);
+var name = String(o.name || "（未填姓名）");
 return {
-name: String(o.name || "（未填姓名）"),
+name: name,
 className: String(o.className || o.class || ""),
 status: String(o.status || "").trim() || "待確認",
 note: String(o.note || "").trim(),
 timeText: t.text, ts: t.ts,
+isoTime: t.ts > 0 ? new Date(t.ts).toISOString() : String(rawTime || ""),
+key: name + "|" + (t.ts > 0 ? t.ts : String(rawTime || "")),
 lines: lines, totalCNY: cny, totalTWD: twd
 };
 }
@@ -2708,7 +2792,7 @@ if(html){ el.innerHTML = html; el.classList.add("show");}
 else { el.innerHTML = ""; el.classList.remove("show");}
 }
 function renderStatusChips(){
-var preferred = ["待確認","已下單","已付款","已到貨","已完成","已取消"];
+var preferred = ["待分析","待確認","已下單","已付款","已到貨","已取貨結案","已完成","已取消"];
 var seen = [];
 ordersData.forEach(function(o){ if(seen.indexOf(o.status) === -1) seen.push(o.status);});
 seen.sort(function(a, b){
@@ -2741,7 +2825,7 @@ list.innerHTML = "";
 var sumCNY = 0, pending = 0;
 ordersData.forEach(function(o){
 if(!/取消|作廢/.test(o.status)) sumCNY += o.totalCNY;
-if(/待確認|待處理|確認中/.test(o.status)) pending++;
+if(/待確認|待分析|待處理|確認中/.test(o.status)) pending++;
 });
 $("orders-stats").hidden = !ordersLoaded;
 $("orders-tools").hidden = !(ordersLoaded && ordersData.length > 0);
@@ -2834,8 +2918,144 @@ copyOrderText(orderCopyText(o), "已複製 " + o.name + " 的訂單文字。");
 });
 card.appendChild(copyBtn);
 
+if(isAdmin()) card.appendChild(buildAdminControls(o));
+
 list.appendChild(card);
 });
+}
+/* ---- 老師管理：改狀態／結案／刪除（POST Apps Script，後台驗證密碼） ---- */
+function postAdmin(payload){
+var controller = ("AbortController" in window) ? new AbortController() : null;
+var timer = controller ? setTimeout(function(){ controller.abort();}, 18000) : null;
+return fetch(ORDER_ENDPOINT, {
+method: "POST",
+mode: "no-cors",
+headers: {"Content-Type": "text/plain;charset=utf-8"},
+body: JSON.stringify(payload),
+signal: controller ? controller.signal : undefined
+}).then(function(r){ if(timer) clearTimeout(timer); return r;},
+function(e){ if(timer) clearTimeout(timer); throw e;});
+}
+function runAdmin(o, action, newStatus, setBusy){
+if(!isAdmin()) return;
+setBusy(true);
+$("admin-msg").textContent = "";
+toast(action === "delete" ? "正在刪除 " + o.name + " 的訂單…"
+: "正在把 " + o.name + " 的訂單改為「" + newStatus + "」…");
+postAdmin({
+type: "admin",
+token: adminToken,
+action: action,
+time: o.isoTime,
+name: o.name,
+status: newStatus || ""
+}).then(function(){
+return new Promise(function(resolve){ setTimeout(resolve, 700);});
+}).then(function(){
+return loadOrders();
+}).then(function(ok){
+setBusy(false);
+if(!ok){
+toast("操作已送出，但清單重新整理失敗，請按「重新整理」確認結果。");
+return;
+}
+var found = null;
+ordersData.forEach(function(x){ if(x.key === o.key) found = x;});
+var done = action === "delete" ? !found : (!!found && found.status === newStatus);
+if(done){
+toast(action === "delete" ? "已刪除 " + o.name + " 的訂單。"
+: o.name + " 的訂單已改為「" + newStatus + "」。");
+} else {
+$("admin-panel").hidden = false;
+$("admin-btn").setAttribute("aria-expanded", "true");
+$("admin-msg").textContent = "操作未生效：管理密碼可能不正確，或後台尚未完成管理功能部署。請登出後確認密碼再試一次。";
+toast("操作未生效，請確認管理密碼。");
+renderOrders();
+}
+}).catch(function(err){
+setBusy(false);
+var timedOut = err && (err.name === "AbortError" || err.name === "TimeoutError");
+toast(timedOut ? "操作逾時，結果未確認，請按「重新整理」看清單是否已變更。"
+: "操作送出失敗，可能是網路問題，請再試一次。");
+renderOrders();
+});
+}
+function buildAdminControls(o){
+var box = document.createElement("div"); box.className = "memo-admin";
+var lbl = document.createElement("span"); lbl.className = "admin-label";
+lbl.textContent = "老師管理";
+box.appendChild(lbl);
+if(!o.isoTime){
+var note = document.createElement("span"); note.className = "admin-note";
+note.textContent = "這張訂單沒有下單時間，無法在網頁管理，請至 Google 試算表處理。";
+box.appendChild(note);
+return box;
+}
+var select = document.createElement("select");
+select.setAttribute("aria-label", "修改 " + o.name + " 的訂單狀態");
+var statuses = ADMIN_STATUSES.slice();
+if(statuses.indexOf(o.status) === -1) statuses.unshift(o.status);
+statuses.forEach(function(st){
+var opt = document.createElement("option");
+opt.value = st; opt.textContent = st;
+select.appendChild(opt);
+});
+select.value = o.status;
+box.appendChild(select);
+
+var row = document.createElement("div"); row.className = "admin-btn-row";
+var closeBtn = document.createElement("button");
+closeBtn.type = "button"; closeBtn.className = "admin-close-btn";
+var alreadyClosed = o.status === "已取貨結案";
+closeBtn.textContent = alreadyClosed ? "已結案" : "結案";
+closeBtn.disabled = alreadyClosed;
+closeBtn.setAttribute("aria-label", "將 " + o.name + " 的訂單結案（已取貨結案）");
+var delBtn = document.createElement("button");
+delBtn.type = "button"; delBtn.className = "admin-delete-btn";
+delBtn.textContent = "刪除訂單";
+delBtn.setAttribute("aria-label", "刪除 " + o.name + " 的訂單");
+row.appendChild(closeBtn); row.appendChild(delBtn);
+box.appendChild(row);
+
+var armed = false, armTimer = null;
+function disarm(){
+armed = false;
+delBtn.classList.remove("armed");
+delBtn.textContent = "刪除訂單";
+if(armTimer){ clearTimeout(armTimer); armTimer = null;}
+}
+function setBusy(v){
+select.disabled = v;
+closeBtn.disabled = v || alreadyClosed;
+delBtn.disabled = v;
+if(v) disarm();
+}
+select.addEventListener("change", function(){
+if(select.value !== o.status) runAdmin(o, "status", select.value, setBusy);
+});
+closeBtn.addEventListener("click", function(){
+runAdmin(o, "status", "已取貨結案", setBusy);
+});
+delBtn.addEventListener("click", function(){
+if(!armed){
+armed = true;
+delBtn.classList.add("armed");
+delBtn.textContent = "再按一次確定刪除";
+toast("確定要刪除 " + o.name + " 的訂單嗎？再按一次「確定刪除」，刪除後無法復原。");
+armTimer = setTimeout(disarm, 6000);
+return;
+}
+disarm();
+runAdmin(o, "delete", "", setBusy);
+});
+return box;
+}
+function updateAdminUI(){
+var btn = $("admin-btn");
+btn.classList.toggle("active", isAdmin());
+$("admin-btn-txt").textContent = isAdmin() ? "管理中" : "老師管理";
+$("admin-login").hidden = isAdmin();
+$("admin-active").hidden = !isAdmin();
 }
 function extractOrders(data){
 if(Array.isArray(data)) return data;
@@ -2877,12 +3097,12 @@ document.head.appendChild(script);
 });
 }
 function loadOrders(){
-if(ordersLoading) return;
+if(ordersLoading) return Promise.resolve(false);
 ordersLoading = true;
 var btn = $("orders-refresh");
 btn.disabled = true; btn.classList.add("spinning");
 if(!ordersLoaded) setOrdersStatus("正在載入訂購單…");
-fetchOrdersJson().catch(function(){ return fetchOrdersJsonp();})
+return fetchOrdersJson().catch(function(){ return fetchOrdersJsonp();})
 .then(function(data){
 var raw = extractOrders(data);
 ordersData = raw.map(normalizeOrder);
@@ -2895,6 +3115,7 @@ ordersData.reverse();
 ordersLoaded = true;
 renderStatusChips();
 renderOrders();
+return true;
 }).catch(function(){
 if(!ordersLoaded){
 setOrdersStatus("目前讀不到訂購單，可能是網路或後台還在更新，訂購功能不受影響。<br>" +
@@ -2904,9 +3125,11 @@ if(retry) retry.addEventListener("click", loadOrders);
 } else {
 toast("訂購單重新整理失敗，先顯示上次載入的內容。");
 }
-}).then(function(){
+return false;
+}).then(function(ok){
 ordersLoading = false;
 btn.disabled = false; btn.classList.remove("spinning");
+return ok;
 });
 }
 $("orders-refresh").addEventListener("click", loadOrders);
@@ -2914,6 +3137,37 @@ $("orders-search").addEventListener("input", function(){
 ordersKeyword = $("orders-search").value;
 renderOrders();
 });
+$("admin-btn").addEventListener("click", function(){
+var panel = $("admin-panel");
+panel.hidden = !panel.hidden;
+$("admin-btn").setAttribute("aria-expanded", panel.hidden ? "false" : "true");
+if(!panel.hidden && !isAdmin()) $("admin-password").focus();
+});
+$("admin-form").addEventListener("submit", function(ev){
+ev.preventDefault();
+var pw = $("admin-password").value;
+if(!pw.trim()){
+$("admin-msg").textContent = "請輸入管理密碼。";
+$("admin-password").focus();
+return;
+}
+adminToken = pw;
+try { sessionStorage.setItem("droneAdminToken", pw); } catch(e){}
+$("admin-password").value = "";
+$("admin-msg").textContent = "";
+updateAdminUI();
+renderOrders();
+toast("管理模式已啟用，每張訂單卡下方可改狀態、結案或刪除。");
+});
+$("admin-logout").addEventListener("click", function(){
+adminToken = "";
+try { sessionStorage.removeItem("droneAdminToken"); } catch(e){}
+$("admin-msg").textContent = "";
+updateAdminUI();
+renderOrders();
+toast("已登出管理，管理按鈕已隱藏。");
+});
+updateAdminUI();
 /* ---- 學生訂購清單：獨立頁面檢視（#orders），直接切換、不捲動 ---- */
 function jumpTop(){
 var root = document.documentElement;
