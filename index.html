@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
 <title>無人機足球配件清單｜學生需求登記</title>
-<meta name="description" content="本網頁用於研究 AI 降低教練業務量：整理無人機足球 DS200 / DS220 整機與配件清單，價格以市場參考價計算、約台幣僅供參考，老師確認後再處理；學生登記需求後寫入老師的 Google Sheet 並寄 email 通知，訂單公開顯示在學生訂購清單。">
+<meta name="description" content="本網頁用於研究 AI 降低教練業務量：整理無人機足球 DS200 / DS220 整機與配件清單，價格以合作優惠價計算（沒有合作價資料的品項以參考價標示）、約台幣僅供參考，老師確認後再處理；學生登記需求後寫入老師的 Google Sheet 並寄 email 通知，訂單公開顯示在學生訂購清單。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
@@ -179,6 +179,7 @@ display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hi
 .price-main{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
 .price-main .now{color:var(--price);font-weight:900;font-size:1.28rem}
 .price-main .was{color:var(--muted);font-size:.85rem;font-weight:700}
+.price-main .was s,.detail-price .was s{text-decoration-thickness:1.5px}
 .price-twd{color:var(--muted);font-size:.84rem;font-weight:700}
 .price-twd b{color:var(--ink)}
 .pcard .foot{margin-top:auto;padding-top:10px}
@@ -519,6 +520,7 @@ display:inline-flex;align-items:center;gap:6px;font-size:.85rem;font-weight:700;
 background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);
 border-radius:999px;padding:5px 12px;text-decoration:none;
 }
+.banner-pills span a{background:none;border:none;padding:0;text-decoration:underline;text-underline-offset:2px}
 
 /* ---------- notes ---------- */
 .notes{max-width:1180px;margin:0 auto;padding:14px 14px 8px}
@@ -634,6 +636,7 @@ input.invalid{border-color:var(--danger)}
 /* totals */
 .totals{margin-top:18px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:7px}
 .totals .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:.94rem}
+.totals .row[hidden]{display:none}
 .totals .row .v{font-weight:800;white-space:nowrap}
 .totals .row .was{color:var(--muted)}
 .totals .save{color:var(--good);font-weight:800}
@@ -830,9 +833,10 @@ html,body{overflow-x:clip}
 <div class="banner-inner">
 <p class="kicker">DRONE SOCCER EQUIPMENT LIST</p>
 <h1>整機與配件需求登記</h1>
-<p id="banner-desc">本網頁用於研究 AI 降低教練業務量：整理常用整機與配件，價格以市場參考價計算，約台幣僅供參考，老師確認後再處理。加入清單、填姓名班級送出即可，訂單會公開在「學生訂購清單」。</p>
+<p id="banner-desc">本網頁用於研究 AI 降低教練業務量：整理常用整機與配件，有合作價的品項以合作優惠價計算並標示市場價對照，沒有合作價資料的品項以參考價標示；約台幣以 2026-12-14 當日匯率換算（¥1 ≈ NT$4.9494）、僅供參考，老師確認後再處理。加入清單、填姓名班級送出即可，訂單會公開在「學生訂購清單」。</p>
 <div class="banner-pills">
 <span class="warn">DS200 與 DS220 配件不完全通用，下單前確認機型</span>
+<span>台幣換算：2026-12-14 當日匯率 ¥1 ≈ NT$4.9494（<a href="https://wise.com/us/currency-converter/cny-to-twd-rate" target="_blank" rel="noopener noreferrer">Wise 中間價</a>）</span>
 <a href="#paste-help">清單裡沒有？貼上淘寶資料 ↓</a>
 </div>
 </div>
@@ -970,7 +974,7 @@ html,body{overflow-x:clip}
 </div>
 <div class="orders-stats" id="orders-stats" hidden>
 <div class="stat-box"><div class="lbl">訂單總數</div><div class="val"><span id="stat-count">0</span> <span class="unit">筆</span></div></div>
-<div class="stat-box wide"><div class="lbl">總金額（市場參考價，不含運費稅金）</div><div class="val" id="stat-total">¥0</div><div class="sub" id="stat-twd">約 NT$0</div></div>
+<div class="stat-box wide"><div class="lbl">總金額（不含運費稅金）</div><div class="val" id="stat-total">¥0</div><div class="sub" id="stat-twd">約 NT$0</div></div>
 <div class="stat-box"><div class="lbl">待處理</div><div class="val"><span id="stat-pending">0</span> <span class="unit">筆</span></div></div>
 </div>
 <div class="orders-tools" id="orders-tools" hidden>
@@ -982,7 +986,7 @@ html,body{overflow-x:clip}
 </div>
 <div class="orders-status show" id="orders-status" role="status" aria-live="polite">正在載入訂購單…</div>
 <div class="memo-grid" id="orders-list"></div>
-<p class="orders-foot">訂單送出後會自動貼到這面備忘錄牆（姓名、班級、品項與金額大家都看得到），所以備註請不要填電話等個人資料。金額以市場參考價計算，約台幣僅供參考，不含運費稅金，最終以老師確認為準；內容有誤請直接跟老師說。</p>
+<p class="orders-foot">訂單送出後會自動貼到這面備忘錄牆（姓名、班級、品項與金額大家都看得到），所以備註請不要填電話等個人資料。新訂單金額以合作優惠價計算（沒有合作價資料的品項以參考價計算），舊訂單依送出當時金額顯示；約台幣以 2026-12-14 當日匯率換算（¥1 ≈ NT$4.9494）、僅供參考，不含運費稅金，最終以老師確認為準；內容有誤請直接跟老師說。</p>
 <p class="orders-back-row"><a class="back-shop-btn" href="#shop" aria-label="返回配件清單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>返回清單，繼續挑選</a></p>
 </div>
 </section>
@@ -991,13 +995,13 @@ html,body{overflow-x:clip}
 <div class="card">
 <h2 id="notes-title">訂購須知</h2>
 <ul>
-<li><b>價格與運費：</b>頁面金額一律以<b>市場參考價</b>計算，約台幣僅供參考；總額不含運費與稅金，最終以老師確認為準。</li>
+<li><b>價格與運費：</b>有合作價的品項以<b>合作優惠價</b>計算，卡片與詳情頁同時標示市場價對照與優惠金額；沒有合作價資料的品項（多數新充電器、美元品項、淘寶加購）以<b>參考價／官網價</b>標示。約台幣以 <b>2026-12-14 當日匯率</b>換算（¥1 ≈ NT$4.9494，<a href="https://wise.com/us/currency-converter/cny-to-twd-rate" target="_blank" rel="noopener noreferrer">Wise 中間價</a>），僅供參考；匯率每日變動，總額不含運費與稅金，最終以老師確認為準。</li>
 <li><b>機型要選對：</b>DS200（20cm）與 DS220（22cm）的中座、螺旋槳、保護罩尺寸不同，下單前先確認自己的球機型號；不確定就寫在備註問老師。</li>
 <li><b>馬達怎麼選：</b>足球無人機 4S、300g 級 F9A-B 競賽建議 <b>3800–4600KV</b>；2700–2850KV 多為 6S 版本，選錯會沒力。美元價格為官網價、台幣僅概算；標「價格待確認」的型號下單後老師報價再確認。換不同品牌馬達前先確認安裝孔位與軸徑。</li>
 <li><b>飛控與電池：</b>翼飛 Borg Winner AIO 飛控含三款端子線、整組一價；飛控下單前確認孔距與接收機，馬達只買細軸／T 型三孔槳座（粗軸 5mm 不是足球馬達）；Fullsend 850mAh 4S 電池為 XT30U-F 插頭。</li>
 <li><b>充電器怎麼選：</b>先看<b>輸入方式</b>——新手選 <b>AC 直插</b>單通道（ToolkitRC M4 AC、ISDT 608AC、SkyRC B6AC neo），插座就能充；<b>口袋型 DC／USB-C PD</b>（ToolkitRC M4 Pocket、SkyRC B6neo、HOTA T6）要自備 PD 充電頭或 DC 電源，純 DC 款（ISDT Q6 Nano、ToolkitRC M8S、HOTA F6）一定要另外有 DC 電源；比賽輪替選<b>雙通道</b>（HOTA D6 Pro、ToolkitRC M6DAC、Gens Ace iMars D300、ISDT K2 Air、SkyRC D200neo），整隊共用選<b>四通道</b>（HOTA F6 Ultra、EV-PEAK CQ3）。再看<b>輸出插頭</b>：我們的電池是 XT30，多數充電器輸出 XT60，要加購 XT60→XT30 轉接線（M4 Pocket 內建 XT30 不用）。850mAh 電池 1C 約 <b>0.85A</b>，不要開充電器最大電流；充完不用馬上飛就用 Storage（保存）模式。充電器台數先和老師確認，避免和同學重複購買；美元價格為參考價（2026-12-14 查證），台幣概算、老師確認。</li>
 <li><b>遙控器怎麼選：</b>足球無人機以 <b>ELRS 2.4GHz</b> 為主，版本、顏色、左／右油門（Mode 2／Mode 1）都要選；CC2500、4-in-1、868／915MHz 版不要買錯。F9A-B 比賽用 2.4GHz，發射功率依賽事規定（例如天穹盃 <b>≤25mW</b>），卡片上的 250mW／500mW／1W 是最大功率、不是比賽設定值。美元價格標「官網價」或「參考價」（2026-12-13 查證），台幣概算、老師確認；RadioLink T12D 是專用 FHSS 協議、不是內建 ELRS，配 LD-B20／B22 前先確認接收機。</li>
-<li><b>淘寶精選商品：</b>HQProp T2.8 三葉槳與星辰 SDF435AIO 飛控<b>不支持淘寶官方物流直送台灣</b>、需私人集運；HelloRadio V15（下單選顏色、預售 30 天）與 GEMFAN 51466 5 寸槳（選顏色／包裝，6 色單包市場參考價 ¥9.6、混色包 ¥75.4 起，色塊為顏色示意）<b>支持直郵台灣</b>，運費下單時計算。GEMFAN 51466 是 5 寸穿越機槳、不是足球無人機槳。標「示意圖」的品項是公開網路查不到實品圖（翼飛內部零件、部分球框／飛控／槳葉），規格或價格標「待確認」者下單後老師查證報價，實品以老師確認為準。</li>
+<li><b>淘寶精選商品：</b>HQProp T2.8 三葉槳與星辰 SDF435AIO 飛控<b>不支持淘寶官方物流直送台灣</b>、需私人集運；HelloRadio V15（下單選顏色、預售 30 天）與 GEMFAN 51466 5 寸槳（選顏色／包裝，6 色單包合作優惠價 ¥6.4（市場價 ¥9.6）、混色包 ¥75.4 起，色塊為顏色示意）<b>支持直郵台灣</b>，運費下單時計算。GEMFAN 51466 是 5 寸穿越機槳、不是足球無人機槳。標「示意圖」的品項是公開網路查不到實品圖（翼飛內部零件、部分球框／飛控／槳葉），規格或價格標「待確認」者下單後老師查證報價，實品以老師確認為準。</li>
 <li><b>清單裡沒有的東西：</b>把淘寶分享文字或網址貼到上方「貼上淘寶資料」，系統先抓品名價格、確認規格加入購物車（規格必填、價格填你選的規格對應價）；抓不到或不想填價格，按「請老師幫忙查」送出待分析，不用先付錢，老師查好後變成訂單。加購品價格由老師確認。</li>
 <li><b>學生訂購清單公開：</b>送出的訂單會公開顯示姓名、班級、品項、金額與狀態，方便核對；備註請不要填電話等個人資料。付款、取貨與截止時間由老師另行通知。</li>
 <li id="notes-complete"><b>完成下單：</b>在購物車填好姓名班級、按「<b>送出訂單</b>」，看到「訂單已送出」後建議截圖或複製訂單文字留底。送出失敗時改用購物車裡的「一鍵複製訂單文字」傳給老師。</li>
@@ -1030,7 +1034,7 @@ html,body{overflow-x:clip}
 <p class="detail-spec" id="detail-spec"></p>
 <div class="detail-price">
 <div class="now-row">
-<span class="lbl">市場參考價</span>
+<span class="lbl" id="detail-price-label">合作優惠價</span>
 <span class="now" id="detail-now"></span>
 <span class="was" id="detail-was"></span>
 </div>
@@ -1089,9 +1093,11 @@ html,body{overflow-x:clip}
 </div>
 
 <div class="totals" id="totals-box">
-<div class="row grand"><span class="lbl">總額（市場參考價）</span><span class="v" id="sum-grand">¥0</span></div>
+<div class="row" id="sum-market-row" hidden><span class="was">市場價總額</span><span class="v was" id="sum-market">¥0</span></div>
+<div class="row" id="sum-save-row" hidden><span class="save">合作優惠省</span><span class="v save" id="sum-save">−¥0</span></div>
+<div class="row grand"><span class="lbl">總額（合作優惠價）</span><span class="v" id="sum-grand">¥0</span></div>
 <div class="row grand-twd"><span>約台幣</span><span class="v" id="sum-twd">NT$0</span></div>
-<div class="fine">以市場參考價計算，台幣金額僅供參考；美元品項以其參考價概算計入總額、價格待確認品項未計入，運費稅金另計，最終金額以老師確認為準。</div>
+<div class="fine">有合作價的品項以合作優惠價計算；沒有合作價資料的品項以參考價／官網價概算計入，價格待確認品項未計入。台幣以 2026-12-14 當日匯率換算（¥1 ≈ NT$4.9494）、僅供參考，運費稅金另計，最終金額以老師確認為準。</div>
 </div>
 
 <details class="backup" id="backup">
@@ -1124,7 +1130,7 @@ html,body{overflow-x:clip}
 <div class="sheet-body">
 <p style="margin:0;color:var(--muted)" id="confirm-who"></p>
 <div class="confirm-list" id="confirm-list"></div>
-<div class="confirm-total"><span>總額（市場參考價）</span><span class="v" id="confirm-total"></span></div>
+<div class="confirm-total"><span>總額（合作優惠價）</span><span class="v" id="confirm-total"></span></div>
 <p style="color:var(--muted);font-size:.9rem" id="confirm-twd"></p>
 <p style="color:var(--muted);font-size:.9rem">送出前請確認姓名、班級、品項與數量正確，避免誤送。運費、稅金另計；付款與取貨方式由老師另行通知。</p>
 </div>
@@ -1162,10 +1168,12 @@ html,body{overflow-x:clip}
 老師設定區
 ORDER_ENDPOINT：Google Apps Script Web App，學生按「送出訂單」後 POST JSON，
 寫入 Google Sheet 並寄 email 通知老師。
-RATE：台幣金額計算用，學生不可修改。
+RATE：人民幣兌台幣當日匯率（2026-12-14 查證，Wise 中間價 1 CNY = 4.9494 TWD），
+台幣金額以此換算，學生不可修改；匯率每日變動，最終金額以老師確認為準。
 ============================================================ */
 var ORDER_ENDPOINT = "https://script.google.com/macros/s/AKfycbwFRQ0SIhIR2-UBP7HY3sVn0sIcV7op5_O_ie6WkcZMfzvZK-1I5nVRQMNpIU6U3VTV/exec";
-var RATE = 5;
+var RATE = 4.9494;
+var RATE_TEXT = "2026-12-14 當日匯率 ¥1 ≈ NT$4.9494";
 
 function remoteOpts(colors){
 var out = [];
@@ -1179,7 +1187,7 @@ var ITEMS = [
 {id:"ds220", cat:"整機", icon:"ball", name:"翼飛 iFlight DS220 BLDC V2 單飛機", spec:"翼飛 iFlight 22cm 無刷競賽球機，單飛機", market:2599, coop:1559, note:"這是 <b>DS220（22cm）</b>單飛機，不含電池與充電器。配件請選 DS220 專用（中座、螺旋槳、燈罩），DS200 的配件尺寸不同不能混用。"},
 {id:"borg20", cat:"電子動力", icon:"chip", name:"翼飛 iFlight Borg Winner AIO 飛控（RX 版）", spec:"翼飛 DS200/220 原廠 AIO 飛控電調，含三款端子線（SUR0.8 3P 單頭 160mm／3P 雙頭 200mm／5P–4P 雙頭 60mm）。主控／電調安培／孔距以原廠規格為準，4S 競賽適用", market:989, coop:593},
 {id:"oxbot-aio45", cat:"電子動力", icon:"chip", name:"Oxbot Flow AIO45 足球專用 AIO 飛控", spec:"足球專用：45A OX32 電調、內建 ELRS 接收機、自動濾波。4S 競賽適用，200 球適用；主控晶片與孔距下單時老師確認", market:699, coop:696},
-{id:"xingchen-sdf435", cat:"電子動力", icon:"chip", name:"星辰 SDF435AIO 40A BL32 飛控", spec:"足球專用 AIO：40A BL32 電調，僅 6g；平台參考價。4S 競賽適用；主控／孔距／接收機下單時老師確認。不支持淘寶官方物流直送台灣，需私人集運", market:498, coop:448, note:"<b>不支持淘寶官方物流直送台灣</b>，需走私人集運，運費稅金另計。僅 6g，下單前確認與你的球機安裝孔位相容。"},
+{id:"xingchen-sdf435", cat:"電子動力", icon:"chip", name:"星辰 SDF435AIO 40A BL32 飛控", spec:"足球專用 AIO：40A BL32 電調，僅 6g；合作優惠價。4S 競賽適用；主控／孔距／接收機下單時老師確認。不支持淘寶官方物流直送台灣，需私人集運", market:498, coop:448, note:"<b>不支持淘寶官方物流直送台灣</b>，需走私人集運，運費稅金另計。僅 6g，下單前確認與你的球機安裝孔位相容。"},
 {id:"hakrc-f722", cat:"電子動力", icon:"chip", name:"HAKRC F722 40A AIO 飛控", spec:"主控 F722、40A 電調、2–6S、25.5×25.5mm 孔距（待確認）、無內建接收機（外接）。APEX X220 使用，4S 競賽適用，價格待確認", market:0, coop:0, priceTBD:true, note:"<b>價格待確認</b>，下單後老師查價報價再確認是否購買。下單前確認孔距與你的球框中座相容、接收機是否需另購。"},
 {id:"hakrc-f411", cat:"電子動力", icon:"chip", name:"HAKRC F411 20A AIO 飛控", spec:"主控 F411、20A 電調、2–5S、25.5×25.5mm 孔距（待確認）、接收機版本待確認。足球機可用，2S 入門／輕量 4S，價格待確認", market:0, coop:0, priceTBD:true, note:"<b>價格待確認</b>，下單後老師查價報價再確認是否購買。下單前確認孔距與你的球框中座相容、接收機是否需另購。"},
 {id:"geprc-taker-f722", cat:"電子動力", icon:"chip", name:"GEPRC TAKER F722 45A AIO 飛控", spec:"主控 F722、45A BL32 電調、2–6S（待確認）、25.5×25.5mm 孔距、無內建接收機（外接）。4S 競賽適用，價格待確認", market:0, coop:0, priceTBD:true, note:"<b>價格待確認</b>，下單後老師查價報價再確認是否購買。下單前確認孔距與你的球框中座相容、接收機是否需另購。"},
@@ -1210,7 +1218,7 @@ var ITEMS = [
 {id:"prop-hqprop-t2824", cat:"螺旋槳", icon:"prop", name:"HQProp T2.8X2.4X3（2824）槳", spec:"2.8 寸、螺距 2.4、三葉，1.5mm 三孔槳座，正反槳包裝。適用 1407／1408 細軸馬達，價格待確認", market:0, coop:0, priceTBD:true, optionLabel:"顏色（必選）", optionChoices:["顏色待老師確認（備註填想要顏色）"], note:"<b>價格待確認</b>，下單後老師查價報價再確認。F9A-B 槳葉 ≤3 寸、非金屬；1.5mm 三孔槳座，粗軸 5mm 馬達不能用。"},
 {id:"prop-hqprop-t3029", cat:"螺旋槳", icon:"prop", name:"HQProp T3X2.9X3（3029）槳", spec:"3 寸、螺距 2.9、三葉，1.5mm 三孔槳座，正反槳包裝。適用 1408／1507 細軸馬達，價格待確認", market:0, coop:0, priceTBD:true, optionLabel:"顏色（必選）", optionChoices:["顏色待老師確認（備註填想要顏色）"], note:"<b>價格待確認</b>，下單後老師查價報價再確認。F9A-B 槳葉 ≤3 寸、非金屬；1.5mm 三孔槳座，粗軸 5mm 馬達不能用。"},
 {id:"prop-emax-3024", cat:"螺旋槳", icon:"prop", name:"EMAX 3024 足球槳", spec:"3 寸、螺距 2.4、三葉，1.5mm 三孔槳座，正反槳包裝。適用 1408／1507 細軸馬達，價格待確認", market:0, coop:0, priceTBD:true, optionLabel:"顏色（必選）", optionChoices:["紅色", "顏色待老師確認（備註填想要顏色）"], note:"<b>價格待確認</b>，下單後老師查價報價再確認。F9A-B 槳葉 ≤3 寸、非金屬；1.5mm 三孔槳座，粗軸 5mm 馬達不能用。"},
-{id:"motor", cat:"馬達", icon:"motor", name:"翼飛 iFlight Xing2 1407 馬達", spec:"DS200 原廠馬達，4600KV，黑色輪轂款，38mm＋2mm 焊好 GY30 母頭（A）。4S 競賽適用，參考價。軸：細軸三孔槳座", market:119, coop:68, optionLabel:"KV（必選）", optionChoices:["4600KV"], note:"<b>DS200 原廠 1407 4600KV</b>，4S 競賽建議 KV 範圍（3800–4600KV）內，換馬達不用改設定。下單前確認軸徑與安裝孔位。"},
+{id:"motor", cat:"馬達", icon:"motor", name:"翼飛 iFlight Xing2 1407 馬達", spec:"DS200 原廠馬達，4600KV，黑色輪轂款，38mm＋2mm 焊好 GY30 母頭（A）。4S 競賽適用，合作優惠價。軸：細軸三孔槳座", market:119, coop:68, optionLabel:"KV（必選）", optionChoices:["4600KV"], note:"<b>DS200 原廠 1407 4600KV</b>，4S 競賽建議 KV 範圍（3800–4600KV）內，換馬達不用改設定。下單前確認軸徑與安裝孔位。"},
 {id:"motor-dyh1408", cat:"馬達", icon:"motor", name:"T-Hobby DYH1408 馬達", spec:"足球無人機專用，KV3988。4S、300g 級 F9A-B 適用，價格待確認。軸：1.5mm 細軸、三孔槳座", market:0, coop:0, priceTBD:true, optionLabel:"KV（必選）", optionChoices:["3988KV"], note:"T-Hobby 足球專用 1408，KV3988 在 4S 競賽建議範圍（3800–4600KV）內。<b>價格待確認</b>，下單後老師報價再確認是否購買；下單前確認安裝孔位與軸徑。"},
 {id:"tmotor-f1408", cat:"馬達", icon:"motor", name:"T-Motor F1408-II 馬達", spec:"2800KV／3950KV 可選，官網價 US$18.90。4S 競賽建議選 3950KV。軸：只訂細軸 T 型（T-mount）版，軸徑下單時老師確認", market:120.96, coop:120.96, usd:18.90, optionLabel:"KV（必選）", optionChoices:["2800KV","3950KV"], note:"官網價 <b>US$18.90</b>，台幣為概算、老師確認。4S 競賽建議 <b>3950KV</b>；2800KV 偏 6S／低轉速設定，選錯會沒力。下單前確認安裝孔位與軸徑。"},
 {id:"tmotor-f1507", cat:"馬達", icon:"motor", name:"T-Motor F1507 馬達", spec:"2700KV／3800KV 可選，官網價 US$19.90（官網目前缺貨）。4S 競賽建議選 3800KV。軸：只訂細軸 T 型（T-mount）版，軸徑下單時老師確認", market:127.36, coop:127.36, usd:19.90, optionLabel:"KV（必選）", optionChoices:["2700KV","3800KV"], note:"官網價 <b>US$19.90</b>，<b>官網目前缺貨</b>，下單後老師先確認供貨再收款；台幣為概算。4S 競賽建議 <b>3800KV</b>。下單前確認安裝孔位與軸徑。"},
@@ -1271,7 +1279,7 @@ var ITEMS = [
 {id:"guard-clear", cat:"結構外殼", icon:"guard", tint:"#94a3b8", name:"DS200 球機保護罩（透白）", spec:"DS200 BLDC 注塑件，透白色；另有藍色、紅色可選", market:10, coop:7, note:"這張卡是 <b>DS200 專用透白</b>保護罩，DS220 不能用。其他顏色：藍色、紅色，請選對應卡片。<b>卡片圖為示意圖</b>，實品為透白色，以老師確認為準。"},
 {id:"prop200", cat:"螺旋槳", icon:"prop", name:"DS200 螺旋槳", spec:"2.8×2.8×3 透灰，2 對／包", market:16, coop:12},
 {id:"prop220", cat:"螺旋槳", icon:"prop", name:"DS220 螺旋槳", spec:"3×2.9×3 透灰，2 對／包", market:16, coop:12},
-{id:"hqprop-t28", cat:"螺旋槳", icon:"prop", name:"HQProp T2.8X1.6X3 三葉槳（2正+2反）", spec:"無人機足球專用槳，灰色多軸規格一種，參考價。不支持淘寶官方物流直送台灣，需私人集運", market:11.99, coop:8.99, note:"<b>不支持淘寶官方物流直送台灣</b>，需走私人集運，運費稅金另計。規格只有灰色多軸一種，不用選色。<br><a href=\"https://e.tb.cn/h.jFMfpgNo04TXLSi?tk=e1vM6OyJhrY\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);font-weight:900\">查看淘寶商品頁 ↗</a>"},
+{id:"hqprop-t28", cat:"螺旋槳", icon:"prop", name:"HQProp T2.8X1.6X3 三葉槳（2正+2反）", spec:"無人機足球專用槳，灰色多軸規格一種，合作優惠價。不支持淘寶官方物流直送台灣，需私人集運", market:11.99, coop:8.99, note:"<b>不支持淘寶官方物流直送台灣</b>，需走私人集運，運費稅金另計。規格只有灰色多軸一種，不用選色。<br><a href=\"https://e.tb.cn/h.jFMfpgNo04TXLSi?tk=e1vM6OyJhrY\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:var(--accent);font-weight:900\">查看淘寶商品頁 ↗</a>"},
 {id:"lampshade", cat:"LED 燈光", icon:"lamp", name:"DS220 BLDC 燈罩 TPU", spec:"DS220 專用 TPU 燈罩（單一規格）", market:20, coop:15, note:"<b>DS220（22cm）專用</b>，DS200 不能用；單一規格不用選色。<b>卡片圖為示意圖</b>（翼飛內部清單品項，公開網路無實品圖），實品以老師確認為準。"},
 {id:"led-ctrl", cat:"LED 燈光", icon:"ledctrl", name:"LED 燈帶控制器", spec:"DS200／DS220 共用", market:50, coop:36},
 {id:"led-box", cat:"LED 燈光", icon:"ledbox", name:"LED 燈盒", spec:"DS200／DS220 用（國內球機專用，單一規格）", market:75, coop:52, note:"DS200／DS220 共用，國內球機專用，單一規格不用選色。<b>卡片圖為示意圖</b>（翼飛內部清單品項，公開網路無實品圖），實品以老師確認為準。"},
@@ -1300,11 +1308,11 @@ spec:o.desc, market:o.market, coop:o.price, photo:null};
 });
 var gemfanItem = {id:"gemfan-51466", cat:"螺旋槳", icon:"prop",
 name:"GEMFAN 乾豐 51466 V2 MCK 三葉槳 5 寸",
-spec:"6 色單包（午夜灰、翡翠綠、粉色、波藍、老虎橙、半透黃）每包市場參考價 ¥9.6；混色十包 ¥75.4、二十包 ¥149、五十包 ¥368。單包 2 對（2正2反），5 寸穿越機槳（不是足球無人機槳），支持直郵台灣",
+spec:"6 色單包（午夜灰、翡翠綠、粉色、波藍、老虎橙、半透黃）每包合作優惠價 ¥6.4（市場價 ¥9.6）；混色十包 ¥75.4、二十包 ¥149、五十包 ¥368。單包 2 對（2正2反），5 寸穿越機槳（不是足球無人機槳），支持直郵台灣",
 market:9.6, coop:6.4, variants:GEMFAN_OPTIONS,
 optionLabel:"顏色／包裝（必選）",
 optionChoices:GEMFAN_OPTIONS.map(function(o){ return o.label;}),
-note:"<b>這是 5 寸穿越機槳，不是足球無人機槳</b>，不要買錯。先選顏色／包裝再加入購物車，市場參考價依選項：6 色單包 ¥9.6、混色十包 ¥75.4、二十包 ¥149、五十包 ¥368；可以分次加入不同顏色。卡片色塊為顏色示意，實品顏色以選單文字為準。<b>支持直郵台灣</b>，運費下單時計算。"};
+note:"<b>這是 5 寸穿越機槳，不是足球無人機槳</b>，不要買錯。先選顏色／包裝再加入購物車，價格依選項：6 色單包合作優惠價 ¥6.4（市場價 ¥9.6）、混色十包 ¥75.4、二十包 ¥149、五十包 ¥368；可以分次加入不同顏色。卡片色塊為顏色示意，實品顏色以選單文字為準。<b>支持直郵台灣</b>，運費下單時計算。"};
 var gemfanInsertAt = ITEMS.length;
 for(var gi = 0; gi < ITEMS.length; gi++){
 if(ITEMS[gi].id === "hqprop-t28"){ gemfanInsertAt = gi + 1; break;}
@@ -1454,21 +1462,31 @@ if(val && val.indexOf(OPTION_SWATCHES[i][0]) !== -1) return OPTION_SWATCHES[i][1
 return null;
 }
 function selectedItems(){ return allItems().filter(function(it){ return (qty[it.id]||0) > 0;});}
-/* 全站一律以市場參考價（market）計算：卡片、購物車、總額、約台幣、
-   訂單明細與備忘錄金額皆然。合作價（coop）僅在詳情頁作次要資訊標示，不參與計算。
-   美元品項的 market 為其參考價的人民幣概算，約台幣同樣以 market 換算。 */
+/* 全站以合作優惠價（coop）計算：卡片、詳情、購物車、總額、約台幣與訂單明細皆然，
+   市場價（market）只作劃線對照與優惠金額計算。沒有合作價資料的品項 coop = market，
+   標示為參考價／官網價，不宣稱優惠；美元品項的 coop 為其參考價的人民幣概算。 */
+function hasCoop(it){ return it.coop > 0 && it.market > 0 && it.coop < it.market;}
+function unitPrice(it){ return it.coop > 0 ? it.coop : 0;}
+function priceLabel(it){
+if(it.custom) return "參考價（淘寶）";
+if(hasCoop(it)) return "合作優惠價";
+if(it.usd) return it.priceLabel || "參考價";
+return "參考價";
+}
+function offPct(it){ var pct = (1 - it.coop / it.market) * 100; return pct < 1 ? pct.toFixed(1) : Math.round(pct);}
+function savingsNote(it){
+return hasCoop(it)
+? "市場價 " + fmtRMB(it.market) + "，合作優惠省 " + fmtRMB(it.market - it.coop) +
+"（約 " + offPct(it) + "%）・老師確認"
+: "以" + priceLabel(it) + "計算，老師確認";
+}
 function totals(){
-var now = 0, count = 0, kinds = 0;
+var now = 0, was = 0, count = 0, kinds = 0;
 allItems().forEach(function(it){
 var q = qty[it.id]||0;
-if(q > 0){ now += it.market * q; count += q; kinds++;}
+if(q > 0){ now += unitPrice(it) * q; was += (it.market || 0) * q; count += q; kinds++;}
 });
-return {now:now, twd:now * RATE, count:count, kinds:kinds};
-}
-function coopNote(it){
-return (it.coop > 0 && it.coop < it.market)
-? "合作價 " + fmtRMB(it.coop) + "（僅供參考，不計入總額；以市場參考價計算，老師確認）"
-: "以市場參考價計算，老師確認";
+return {now:now, was:was, saved:Math.max(0, was - now), twd:now * RATE, count:count, kinds:kinds};
 }
 
 /* ---- category chips ---- */
@@ -1545,25 +1563,30 @@ thumbInner = '<span class="variant-visual" style="color:#0e7490">' + iconSvg(it)
 '<span class="variant-badge">9 個選項</span>';
 } else {
 thumbInner = (it.photo ? '<img src="' + it.photo + '" alt="' + it.name + ' 照片" loading="lazy">' : iconSvg(it)) +
+(hasCoop(it) ? '<span class="off-badge">優惠 −' + offPct(it) + '%</span>' : '') +
 ((it.id === "ds200" || it.id === "ds220") ? '<span class="brand-badge">翼飛 iFlight</span>' : '') +
 (it.photo ? '' : '<span class="demo-badge">示意圖</span>');
 }
 var priceHtml;
 if(it.variants){
-priceHtml = '<div class="price-main"><span class="now">' + fmtRMB(it.market) + ' 起</span>' +
-'<span class="was">市場參考價（單包）</span></div>' +
-'<div class="price-twd">單包約 <b>' + fmtTWD(it.market) + '</b>・混色包 ¥75.4 起</div>';
+priceHtml = '<div class="price-main"><span class="now">' + fmtRMB(it.coop) + ' 起</span>' +
+'<span class="was">合作優惠價・市場價 <s>' + fmtRMB(it.market) + '</s>（單包）</span></div>' +
+'<div class="price-twd">單包約 <b>' + fmtTWD(it.coop) + '</b>・混色包 ¥75.4 起</div>';
 } else if(it.usd){
 priceHtml = '<div class="price-main"><span class="now">' + fmtUSD(it.usd) + '</span>' +
-'<span class="was" style="text-decoration:none">' + (it.priceLabel || "參考價") + '</span></div>' +
-'<div class="price-twd">約 <b>' + fmtTWD(it.market) + '</b>・老師確認</div>';
+'<span class="was">' + (it.priceLabel || "參考價") + '</span></div>' +
+'<div class="price-twd">約 <b>' + fmtTWD(unitPrice(it)) + '</b>・老師確認</div>';
 } else if(it.priceTBD){
 priceHtml = '<div class="price-main"><span class="now">價格待確認</span></div>' +
 '<div class="price-twd">下單後老師報價再確認</div>';
+} else if(hasCoop(it)){
+priceHtml = '<div class="price-main"><span class="now">' + fmtRMB(it.coop) + '</span>' +
+'<span class="was">合作優惠價・市場價 <s>' + fmtRMB(it.market) + '</s></span></div>' +
+'<div class="price-twd">約 <b>' + fmtTWD(it.coop) + '</b>・省 ' + fmtRMB(it.market - it.coop) + '・老師確認</div>';
 } else {
-priceHtml = '<div class="price-main"><span class="now">' + fmtRMB(it.market) + '</span>' +
-'<span class="was">市場參考價</span></div>' +
-'<div class="price-twd">約 <b>' + fmtTWD(it.market) + '</b>・老師確認</div>';
+priceHtml = '<div class="price-main"><span class="now">' + fmtRMB(unitPrice(it)) + '</span>' +
+'<span class="was">參考價</span></div>' +
+'<div class="price-twd">約 <b>' + fmtTWD(unitPrice(it)) + '</b>・老師確認</div>';
 }
 card.innerHTML =
 '<button type="button" class="thumb" style="' + thumbStyle(it) + '" aria-label="查看 ' + it.name + ' 詳情">' +
@@ -1640,7 +1663,7 @@ minus.type = "button"; minus.textContent = "−";
 minus.setAttribute("aria-label", "減少 " + it.name);
 minus.addEventListener("click", function(){ setQty(id, (qty[id]||0) - 1);});
 var qv = document.createElement("div"); qv.className = "qv";
-qv.innerHTML = q + "<small>小計 " + fmtRMB(it.market * q) + " · 約 " + fmtTWD(it.market * q) + "</small>";
+qv.innerHTML = q + "<small>小計 " + fmtRMB(unitPrice(it) * q) + " · 約 " + fmtTWD(unitPrice(it) * q) + "</small>";
 var plus = document.createElement("button");
 plus.type = "button"; plus.className = "plus"; plus.textContent = "＋";
 plus.setAttribute("aria-label", "增加 " + it.name);
@@ -1774,7 +1797,7 @@ optSel.setAttribute("aria-label", "選擇" + (it.optionLabel || "規格").replac
 var placeholder = "請選擇" + (it.optionLabel || "規格").replace("（必選）", "") + "…";
 optSel.innerHTML = '<option value="">' + placeholder + '</option>' + it.optionChoices.map(function(c){
 var v = variantByLabel(it, c);
-var label = v ? c + " · " + fmtRMB(v.market) : c;
+var label = v ? c + " · " + (v.price < v.market ? "合作優惠價 " + fmtRMB(v.price) + "（市場價 " + fmtRMB(v.market) + "）" : "參考價 " + fmtRMB(v.price)) : c;
 return '<option value="' + c + '"' + (chosenOption[id] === c ? " selected" : "") + '>' + label + '</option>';
 }).join("");
 } else {
@@ -1798,15 +1821,18 @@ thumb.innerHTML = '<span class="variant-visual" style="color:' +
 '<span class="variant-badge">' + (v ? v.label : "9 個選項") + '</span>' +
 '<span class="cap">色塊為顏色示意，非實品照片</span>';
 if(v){
-$("detail-now").textContent = fmtRMB(v.market);
-$("detail-was").textContent = "";
-$("detail-twd").textContent = "約 " + fmtTWD(v.market);
-$("detail-save").textContent = coopNote({market:v.market, coop:v.price});
+var vItem = {market:v.market, coop:v.price};
+$("detail-price-label").textContent = priceLabel(vItem);
+$("detail-now").textContent = fmtRMB(v.price);
+$("detail-was").innerHTML = hasCoop(vItem) ? "市場價 <s>" + fmtRMB(v.market) + "</s>" : "";
+$("detail-twd").textContent = "約 " + fmtTWD(v.price);
+$("detail-save").textContent = savingsNote(vItem);
 } else {
-$("detail-now").textContent = fmtRMB(it.market) + " 起";
-$("detail-was").textContent = "（單包）";
-$("detail-twd").textContent = "單包約 " + fmtTWD(it.market) + "・混色包 ¥75.4 起";
-$("detail-save").textContent = "選顏色／包裝後顯示該選項市場參考價";
+$("detail-price-label").textContent = "合作優惠價";
+$("detail-now").textContent = fmtRMB(it.coop) + " 起";
+$("detail-was").innerHTML = "市場價 <s>" + fmtRMB(it.market) + "</s>（單包）";
+$("detail-twd").textContent = "單包約 " + fmtTWD(it.coop) + "・混色包 ¥75.4 起";
+$("detail-save").textContent = "選顏色／包裝後顯示該選項合作優惠價";
 }
 } else {
 thumb.innerHTML = it.photo
@@ -1815,20 +1841,23 @@ thumb.innerHTML = it.photo
 ? "同系列照片示意，顏色以選單為準" : "實品／同類商品照片，規格以品名為準") + '</span>'
 : iconSvg(it) + '<span class="cap">圖示示意，非實品照片</span>';
 if(it.usd){
+$("detail-price-label").textContent = it.priceLabel || "參考價";
 $("detail-now").textContent = fmtUSD(it.usd);
-$("detail-was").textContent = it.priceLabel || "官網價";
-$("detail-twd").textContent = "約 " + fmtTWD(it.market) + "（概算）";
-$("detail-save").textContent = "台幣金額以老師確認為準，運費稅金另計";
+$("detail-was").textContent = "";
+$("detail-twd").textContent = "約 " + fmtTWD(unitPrice(it)) + "（概算）";
+$("detail-save").textContent = "沒有合作價資料，以" + (it.priceLabel || "參考價") + "計算；台幣以老師確認為準，運費稅金另計";
 } else if(it.priceTBD){
+$("detail-price-label").textContent = "價格";
 $("detail-now").textContent = "價格待確認";
 $("detail-was").textContent = "";
 $("detail-twd").textContent = "下單後老師報價再確認是否購買";
 $("detail-save").textContent = "";
 } else {
-$("detail-now").textContent = fmtRMB(it.market);
-$("detail-was").textContent = "";
-$("detail-twd").textContent = "約 " + fmtTWD(it.market);
-$("detail-save").textContent = coopNote(it);
+$("detail-price-label").textContent = priceLabel(it);
+$("detail-now").textContent = fmtRMB(unitPrice(it));
+$("detail-was").innerHTML = hasCoop(it) ? "市場價 <s>" + fmtRMB(it.market) + "</s>" : "";
+$("detail-twd").textContent = "約 " + fmtTWD(unitPrice(it));
+$("detail-save").textContent = savingsNote(it);
 }
 }
 var sw = optionSwatch(it, selVal);
@@ -1853,7 +1882,7 @@ $("detail-qty").textContent = detailQty;
 if(it.variants){
 var v = variantByLabel(it, $("detail-option-select").value);
 $("detail-add").textContent = "加入購物車" + (v
-? " · " + fmtRMB(v.market * detailQty) + "（約 " + fmtTWD(v.market * detailQty) + "）"
+? " · " + fmtRMB(v.price * detailQty) + "（約 " + fmtTWD(v.price * detailQty) + "）"
 : "（先選顏色／包裝）");
 return;
 }
@@ -1861,12 +1890,12 @@ var inCart = qty[detailId]||0;
 var head = inCart > 0 ? "更新數量" : "加入購物車";
 if(it.usd){
 $("detail-add").textContent = head + " · " + fmtUSD(it.usd * detailQty) +
-"（約 " + fmtTWD(it.market * detailQty) + "）";
+"（約 " + fmtTWD(unitPrice(it) * detailQty) + "）";
 } else if(it.priceTBD){
 $("detail-add").textContent = head + "・價格待老師確認";
 } else {
 $("detail-add").textContent = head +
-" · " + fmtRMB(it.market * detailQty) + "（約 " + fmtTWD(it.market * detailQty) + "）";
+" · " + fmtRMB(unitPrice(it) * detailQty) + "（約 " + fmtTWD(unitPrice(it) * detailQty) + "）";
 }
 }
 $("detail-minus").addEventListener("click", function(){
@@ -1936,21 +1965,24 @@ var line = document.createElement("div");
 line.className = "cart-line";
 var unitHtml, subHtml;
 if(it.custom){
-unitHtml = '<div class="unit">市場參考價（淘寶） <span class="now">' + fmtRMB(it.market) + '</span> · 約 ' + fmtTWD(it.market) + '／件</div><span class="tb-url"></span>';
+unitHtml = '<div class="unit">參考價（淘寶） <span class="now">' + fmtRMB(unitPrice(it)) + '</span> · 約 ' + fmtTWD(unitPrice(it)) + '／件</div><span class="tb-url"></span>';
 } else if(it.usd){
-unitHtml = '<div class="unit">' + (it.priceLabel || "官網價") + ' <span class="now">' + fmtUSD(it.usd) + '</span> · 約 ' + fmtTWD(it.market) + '／件</div>';
+unitHtml = '<div class="unit">' + (it.priceLabel || "官網價") + ' <span class="now">' + fmtUSD(it.usd) + '</span> · 約 ' + fmtTWD(unitPrice(it)) + '／件</div>';
 } else if(it.priceTBD){
 unitHtml = '<div class="unit"><span class="now">價格待老師確認</span></div>';
+} else if(hasCoop(it)){
+unitHtml = '<div class="unit">合作優惠價 <span class="now">' + fmtRMB(it.coop) + '</span>' +
+' <span class="was">市場價 <s>' + fmtRMB(it.market) + '</s></span> · 約 ' + fmtTWD(it.coop) + '／件</div>';
 } else {
-unitHtml = '<div class="unit">市場參考價 <span class="now">' + fmtRMB(it.market) + '</span>' +
-' · 約 ' + fmtTWD(it.market) + '／件</div>';
+unitHtml = '<div class="unit">參考價 <span class="now">' + fmtRMB(unitPrice(it)) + '</span>' +
+' · 約 ' + fmtTWD(unitPrice(it)) + '／件</div>';
 }
 if(it.priceTBD){
 subHtml = '<div class="rmb">待確認</div><div class="twd">老師報價</div>';
 } else if(it.usd){
-subHtml = '<div class="rmb">約 ' + fmtTWD(it.market * q) + '</div><div class="twd">' + fmtUSD(it.usd * q) + '</div>';
+subHtml = '<div class="rmb">約 ' + fmtTWD(unitPrice(it) * q) + '</div><div class="twd">' + fmtUSD(it.usd * q) + '</div>';
 } else {
-subHtml = '<div class="rmb">' + fmtRMB(it.market * q) + '</div><div class="twd">約 ' + fmtTWD(it.market * q) + '</div>';
+subHtml = '<div class="rmb">' + fmtRMB(unitPrice(it) * q) + '</div><div class="twd">約 ' + fmtTWD(unitPrice(it) * q) + '</div>';
 }
 line.innerHTML =
 '<div class="thumb" style="' + thumbStyle(it) + '">' + (it.photo ? '<img src="' + it.photo + '" alt="">' : iconSvg(it)) + '</div>' +
@@ -1983,6 +2015,10 @@ box.appendChild(line);
 });
 }
 
+$("sum-market-row").hidden = t.saved <= 0;
+$("sum-save-row").hidden = t.saved <= 0;
+$("sum-market").textContent = fmtRMB(t.was);
+$("sum-save").textContent = "−" + fmtRMB(t.saved);
 $("sum-grand").textContent = fmtRMB(t.now);
 $("sum-twd").textContent = fmtTWD(t.now);
 $("preview").value = orderText();
@@ -2013,13 +2049,14 @@ if(sel.length === 0){
 lines.push("（尚未選品項）");
 } else {
 sel.forEach(function(it, i){
-lines.push((i+1) + ". " + displayName(it) + (it.custom && it.spec ? "（規格：" + it.spec + "）" : "") + " × " + qty[it.id] + " ＝ " + fmtRMB(it.market * qty[it.id]));
+lines.push((i+1) + ". " + displayName(it) + (it.custom && it.spec ? "（規格：" + it.spec + "）" : "") + " × " + qty[it.id] + " ＝ " + fmtRMB(unitPrice(it) * qty[it.id]) + (hasCoop(it) ? "（合作優惠價，市場價 " + fmtRMB(it.market * qty[it.id]) + "）" : ""));
 if(it.custom && it.url) lines.push("   淘寶連結：" + it.url);
 });
 }
 lines.push("——————————");
-lines.push("總額（市場參考價）：" + fmtRMB(t.now));
-lines.push("約台幣：" + fmtTWD(t.now) + "（僅供參考，老師確認）");
+if(t.saved > 0) lines.push("市場價總額：" + fmtRMB(t.was) + "，合作優惠省：" + fmtRMB(t.saved));
+lines.push("總額（合作優惠價）：" + fmtRMB(t.now));
+lines.push("約台幣：" + fmtTWD(t.now) + "（以" + RATE_TEXT + "換算，僅供參考，老師確認）");
 lines.push("備註：" + (note || "無"));
 lines.push("※ 運費、稅金另計，最終金額以老師確認為準。");
 return lines.join("\n");
@@ -2033,7 +2070,7 @@ timeText: now.toLocaleString("zh-TW",{hour12:false}),
 name: $("student-name").value.trim(),
 className: $("student-class").value.trim(),
 items: selectedItems().map(function(it){
-return {name: displayName(it), qty: qty[it.id], unitPrice: it.market, subtotal: it.market * qty[it.id],
+return {name: displayName(it), qty: qty[it.id], unitPrice: unitPrice(it), subtotal: unitPrice(it) * qty[it.id],
 custom: !!it.custom, spec: it.custom ? (it.spec||"") : (chosenOption[it.id] ? "顏色：" + chosenOption[it.id] : ""), url: it.custom ? (it.url||"") : ""};
 }),
 totalCNY: t.now,
@@ -2163,8 +2200,8 @@ payload.items.forEach(function(it){
 html += '<div class="line"><span>' + escapeHtml(it.name) + ' <span class="q">× ' + it.qty + '</span></span>' +
 '<span class="a">' + fmtRMB(it.subtotal) + '</span></div>';
 });
-html += '<div class="grand"><span>總額（市場參考價）</span><span class="v">' + fmtRMB(t.now) + '</span></div>';
-html += '<div class="twd-row"><span>約台幣（僅供參考）</span><span class="v">' + fmtTWD(t.now) + '</span></div>';
+html += '<div class="grand"><span>總額（合作優惠價）</span><span class="v">' + fmtRMB(t.now) + '</span></div>';
+html += '<div class="twd-row"><span>約台幣（' + RATE_TEXT + '，僅供參考）</span><span class="v">' + fmtTWD(t.now) + '</span></div>';
 if(payload.note) html += '<div class="line" style="margin-top:8px"><span>備註</span><span>' + escapeHtml(payload.note) + '</span></div>';
 $("success-card").innerHTML = html;
 closeSheets();
@@ -2205,7 +2242,8 @@ $("confirm-list").innerHTML = payload.items.map(function(it){
 return '<div class="line"><span>' + escapeHtml(it.name) + ' × ' + it.qty + '</span><b>' + fmtRMB(it.subtotal) + '</b></div>';
 }).join("");
 $("confirm-total").textContent = fmtRMB(t.now);
-$("confirm-twd").textContent = "約 " + fmtTWD(t.now) + "（僅供參考，老師確認）";
+$("confirm-twd").textContent = "約 " + fmtTWD(t.now) + "（以" + RATE_TEXT + "換算，僅供參考，老師確認）" +
+(t.saved > 0 ? "；市場價總額 " + fmtRMB(t.was) + "，合作優惠省 " + fmtRMB(t.saved) : "");
 showSheet("confirm-sheet");
 }
 $("confirm-back").addEventListener("click", openCart);
@@ -2796,8 +2834,8 @@ lines.push("狀態：" + o.status);
 lines.push("——————————");
 o.lines.forEach(function(l){ lines.push(l);});
 lines.push("——————————");
-lines.push("總額（市場參考價）：" + fmtRMB(o.totalCNY));
-lines.push("約台幣：NT$" + o.totalTWD.toLocaleString("zh-TW") + "（僅供參考）");
+lines.push("總額：" + fmtRMB(o.totalCNY));
+lines.push("約台幣：NT$" + o.totalTWD.toLocaleString("zh-TW") + "（以" + RATE_TEXT + "換算，僅供參考）");
 lines.push("備註：" + (o.note || "無"));
 lines.push("※ 運費、稅金另計，最終金額以老師確認為準。");
 return lines.join("\n");
@@ -2917,7 +2955,7 @@ card.appendChild(noteEl);
 }
 
 var total = document.createElement("div"); total.className = "memo-total";
-var lbl = document.createElement("span"); lbl.className = "lbl"; lbl.textContent = "總額（市場參考價）";
+var lbl = document.createElement("span"); lbl.className = "lbl"; lbl.textContent = "總額";
 var cny = document.createElement("span"); cny.className = "cny";
 cny.textContent = fmtRMB(o.totalCNY);
 var twd = document.createElement("span"); twd.className = "twd";
