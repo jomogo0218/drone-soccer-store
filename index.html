@@ -802,6 +802,51 @@ html,body{overflow-x:clip}
 .pcard .body{padding:10px 10px 11px}
 .stepper button{width:38px}
 }
+
+/* price source / timeline / gallery / forwarding */
+.price-source{margin-top:10px;font-size:.88rem;color:var(--muted)}
+.price-source a{color:var(--accent);font-weight:800;word-break:break-all}
+.parent-note{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:13px 15px;margin-bottom:14px;color:#eaf0fa;font-size:.92rem;line-height:1.65}
+.parent-note h3{margin:0 0 5px;color:#fff;font-size:1rem}
+.parent-note p{margin:0}
+.memo-kind{font-size:.78rem;font-weight:900;background:#ffb03a;color:#3a2403;border-radius:999px;padding:2px 10px}
+.memo-track{font-size:.88rem;font-weight:800;overflow-wrap:anywhere}
+.memo-fees{font-size:.9rem;line-height:1.6;background:rgba(255,255,255,.45);border-radius:9px;padding:8px 11px}
+.memo-fees b{color:#c2261b}
+.progress-box{margin-top:8px}
+.progress-box summary{cursor:pointer;font-weight:900;font-size:.92rem;padding:6px 0}
+.timeline{list-style:none;margin:8px 0 4px;padding:0 0 0 8px}
+.timeline li{position:relative;padding:0 0 14px 22px;font-size:.9rem;line-height:1.45;color:rgba(38,48,74,.62)}
+.timeline li::before{content:"";position:absolute;left:0;top:4px;width:11px;height:11px;border-radius:50%;background:#fff;border:2.5px solid rgba(38,48,74,.35)}
+.timeline li::after{content:"";position:absolute;left:5px;top:19px;bottom:0;width:2px;background:rgba(38,48,74,.22)}
+.timeline li:last-child::after{display:none}
+.timeline li.done{color:#26304a;font-weight:700}
+.timeline li.done::before{background:#0e7a4f;border-color:#0e7a4f}
+.timeline li.current{color:#26304a;font-weight:900}
+.timeline li.current::before{background:#f26a1b;border-color:#f26a1b}
+.timeline .t-time{display:block;font-size:.8rem;font-weight:700;color:rgba(38,48,74,.66)}
+.timeline .t-note{display:block;font-size:.84rem;font-weight:400}
+.gallery{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.gallery figure{margin:0;width:calc(33.333% - 6px)}
+.gallery button{border:none;padding:0;background:none;width:100%;cursor:pointer}
+.gallery img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px;border:1.5px solid rgba(38,48,74,.25)}
+.gallery figcaption{font-size:.76rem;font-weight:800;text-align:center;margin-top:2px}
+.lightbox{position:fixed;inset:0;z-index:90;background:rgba(8,18,36,.88);display:none;place-items:center;padding:18px}
+.lightbox.show{display:grid}
+.lightbox img{max-width:100%;max-height:86dvh;border-radius:12px}
+.lightbox .lb-cap{color:#fff;font-weight:800;text-align:center;margin-top:10px}
+.lightbox .lb-close{position:absolute;top:14px;right:14px;width:44px;height:44px;border:none;border-radius:50%;background:#fff;font-size:1.2rem;font-weight:900}
+.admin-extra{display:grid;gap:8px;margin-top:4px}
+.admin-extra input,.admin-extra select{width:100%;min-height:42px;border:1.5px solid rgba(38,48,74,.38);border-radius:10px;background:rgba(255,255,255,.68);color:#26304a;padding:8px 10px;font-size:16px}
+.admin-extra .paid-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px}
+.admin-extra button{min-height:42px;border-radius:10px;font-weight:900;border:1.5px solid #173a6e;background:rgba(255,255,255,.55);color:#173a6e;padding:8px}
+.fwd-help{max-width:1180px;margin:0 auto;padding:16px 14px 0}
+.fwd-help .card{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.fwd-help h2{margin:0;font-size:1.2rem;font-weight:900}
+.fwd-help .lead{color:var(--muted);font-size:.94rem;line-height:1.65}
+.fwd-grid{display:grid;gap:12px}
+@media(min-width:680px){.fwd-grid{grid-template-columns:1fr 1fr}}
+body.orders-view .fwd-help{display:none!important}
 </style>
 </head>
 <body>
@@ -833,7 +878,7 @@ html,body{overflow-x:clip}
 <div class="banner-inner">
 <p class="kicker">DRONE SOCCER EQUIPMENT LIST</p>
 <h1>整機與配件需求登記</h1>
-<p id="banner-desc">本網頁用於研究 AI 降低教練業務量：整理常用整機與配件，有合作價的品項以合作優惠價計算並標示市場價對照，沒有合作價資料的品項以參考價標示；約台幣以 2026-12-14 當日匯率換算（¥1 ≈ NT$4.9494）、僅供參考，老師確認後再處理。加入清單、填姓名班級送出即可，訂單會公開在「學生訂購清單」。</p>
+<p id="banner-desc">本網頁用於研究 AI 降低教練業務量：整理常用整機與配件，有合作價的品項以合作優惠價計算並標示市場價對照，沒有合作價資料的品項以未用券參考價標示（詳情頁附價格來源連結）；約台幣以 2026-12-14 當日匯率估算（¥1 ≈ NT$4.9494）、僅供參考，老師確認後再處理。加入清單、填姓名班級送出即可，訂單會公開在「學生訂購清單」。</p>
 <div class="banner-pills">
 <span class="warn">DS200 與 DS220 配件不完全通用，下單前確認機型</span>
 <span>台幣換算：2026-12-14 當日匯率 ¥1 ≈ NT$4.9494（<a href="https://wise.com/us/currency-converter/cny-to-twd-rate" target="_blank" rel="noopener noreferrer">Wise 中間價</a>）</span>
@@ -934,6 +979,23 @@ html,body{overflow-x:clip}
 </section>
 
 
+<section class="fwd-help" id="forwarding" aria-labelledby="fwd-title">
+<div class="card">
+<h2 id="fwd-title">代集運登記（自己下單、寄老師集運倉）</h2>
+<p class="lead">自己在淘寶買好、寄到老師集運倉的物品在這裡登記，老師只負責打包加稅金出貨。<b>物流貨物編號（快遞單號）必填</b>，老師靠單號查貨對東西；到倉、打包、運費稅金與截圖會更新在學生訂購清單。</p>
+<div class="fwd-grid">
+<label class="field">學生姓名<input type="text" id="fwd-name" autocomplete="name" placeholder="例：王小明" maxlength="30"><span class="err" id="err-fwd-name">請填寫姓名。</span></label>
+<label class="field">班級<input type="text" id="fwd-class" placeholder="例：高二甲 / 205" maxlength="30"><span class="err" id="err-fwd-class">請填寫班級。</span></label>
+<label class="field">物品名稱<input type="text" id="fwd-item" placeholder="例：HQProp T2.8 螺旋槳 2 包" maxlength="120"><span class="err" id="err-fwd-item">請填寫物品名稱。</span></label>
+<label class="field">物流貨物編號（快遞單號，必填）<input type="text" id="fwd-tracking" placeholder="例：SF1234567890123" maxlength="60"><span class="err" id="err-fwd-tracking">快遞單號必填，老師才好查貨。</span></label>
+<label class="field">淘寶訂單號（選填）<input type="text" id="fwd-orderno" placeholder="選填" maxlength="60"></label>
+<label class="field">預估件數<input type="text" id="fwd-pieces" inputmode="numeric" value="1" maxlength="3"><span class="err" id="err-fwd-pieces">件數請填 1～50。</span></label>
+</div>
+<button type="button" class="submit-btn" id="fwd-submit" style="margin-top:14px">送出代集運登記</button>
+<div class="paste-status" id="fwd-status" role="status" aria-live="polite"></div>
+</div>
+</section>
+
 <section class="orders" id="orders" aria-labelledby="orders-title">
 <div class="orders-board">
 <div class="orders-head">
@@ -955,10 +1017,14 @@ html,body{overflow-x:clip}
 </button>
 </div>
 </div>
+<div class="parent-note">
+<h3>家長說明</h3>
+<p>這裡公開顯示每筆訂單的進度、老師下單／集運截圖與費用，免登入即可查看（只顯示學生姓名、班級與訂單內容，不顯示聯絡方式）。頁面人民幣為<b>未用券參考價</b>（未扣淘寶折扣券、紅包、滿減；每人帳號券額不同），台幣為當日匯率估算；<b>最終以老師下單截圖的實付金額與付款當下匯率為準，多退少補</b>。點訂單卡的「進度與截圖」可看物流時間軸與截圖大圖；費用分商品、集運運費、稅金三項加總，取貨時結清。</p>
+</div>
 <div class="admin-panel" id="admin-panel" hidden>
 <div id="admin-login">
 <h3>老師管理</h3>
-<p>輸入管理密碼後，每張訂單卡會出現改狀態、結案與刪除按鈕。密碼只存在這次瀏覽（關閉分頁後需重新輸入），每次操作都會由後台驗證密碼，學生未輸入密碼看不到管理按鈕。</p>
+<p>輸入管理密碼後，每張訂單卡會出現改狀態、推進進度、上傳截圖、填實付金額、結案與刪除按鈕。密碼只存在這次瀏覽（關閉分頁後需重新輸入），每次操作都會由後台驗證密碼，學生未輸入密碼看不到管理按鈕。</p>
 <form class="admin-form" id="admin-form">
 <input type="password" id="admin-password" placeholder="管理密碼" autocomplete="current-password" aria-label="管理密碼">
 <button type="submit" class="admin-submit">啟用管理</button>
@@ -980,13 +1046,13 @@ html,body{overflow-x:clip}
 <div class="orders-tools" id="orders-tools" hidden>
 <div class="orders-search">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-<input type="search" id="orders-search" placeholder="搜尋姓名、班級或品項關鍵字…" aria-label="搜尋訂購單">
+<input type="search" id="orders-search" placeholder="搜尋姓名、班級、品項或快遞單號…" aria-label="搜尋訂購單">
 </div>
 <div class="status-chips" id="status-chips" role="group" aria-label="依狀態篩選訂單"></div>
 </div>
 <div class="orders-status show" id="orders-status" role="status" aria-live="polite">正在載入訂購單…</div>
 <div class="memo-grid" id="orders-list"></div>
-<p class="orders-foot">訂單送出後會自動貼到這面備忘錄牆（姓名、班級、品項與金額大家都看得到），所以備註請不要填電話等個人資料。新訂單金額以合作優惠價計算（沒有合作價資料的品項以參考價計算），舊訂單依送出當時金額顯示；約台幣以 2026-12-14 當日匯率換算（¥1 ≈ NT$4.9494）、僅供參考，不含運費稅金，最終以老師確認為準；內容有誤請直接跟老師說。</p>
+<p class="orders-foot">訂單送出後會自動貼到這面備忘錄牆（姓名、班級、品項與金額大家都看得到），所以備註請不要填電話等個人資料。新訂單金額以合作優惠價計算（沒有合作價資料的品項以未用券參考價計算），舊訂單依送出當時金額顯示；約台幣以 2026-12-14 當日匯率估算（¥1 ≈ NT$4.9494），不含運費稅金，最終以老師下單截圖實付金額與付款當下匯率為準、多退少補；內容有誤請直接跟老師說。</p>
 <p class="orders-back-row"><a class="back-shop-btn" href="#shop" aria-label="返回配件清單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>返回清單，繼續挑選</a></p>
 </div>
 </section>
@@ -996,6 +1062,8 @@ html,body{overflow-x:clip}
 <h2 id="notes-title">訂購須知</h2>
 <ul>
 <li><b>價格與運費：</b>有合作價的品項以<b>合作優惠價</b>計算，卡片與詳情頁同時標示市場價對照與優惠金額；沒有合作價資料的品項（多數新充電器、美元品項、淘寶加購）以<b>參考價／官網價</b>標示。約台幣以 <b>2026-12-14 當日匯率</b>換算（¥1 ≈ NT$4.9494，<a href="https://wise.com/us/currency-converter/cny-to-twd-rate" target="_blank" rel="noopener noreferrer">Wise 中間價</a>），僅供參考；匯率每日變動，總額不含運費與稅金，最終以老師確認為準。</li>
+<li><b>未用券價與實付金額：</b>頁面人民幣一律為<b>未用券參考價</b>（未扣淘寶折扣券、紅包、滿減；折扣券每人帳號不同），台幣為當日匯率估算。實際價錢以<b>老師下單截圖照片</b>為主，付款當下匯率也不同；最終以截圖實付金額與付款當下匯率結算，多退少補。查到確定價錢的品項，詳情頁附價格來源網址與查證日期；查不到的保留美元參考價或標「價格待確認」，不放假連結。</li>
+<li><b>進度與截圖：</b>每筆訂單在學生訂購清單可展開「進度與截圖」，看物流時間軸（下單→老師付款→快遞→集運倉打包加稅金→寄出台灣→取貨結案）與老師上傳的下單、集運、運費稅金截圖。自己下單寄集運倉的，用「代集運登記」並必填快遞單號。</li>
 <li><b>機型要選對：</b>DS200（20cm）與 DS220（22cm）的中座、螺旋槳、保護罩尺寸不同，下單前先確認自己的球機型號；不確定就寫在備註問老師。</li>
 <li><b>馬達怎麼選：</b>足球無人機 4S、300g 級 F9A-B 競賽建議 <b>3800–4600KV</b>；2700–2850KV 多為 6S 版本，選錯會沒力。美元價格為官網價、台幣僅概算；標「價格待確認」的型號下單後老師報價再確認。換不同品牌馬達前先確認安裝孔位與軸徑。</li>
 <li><b>飛控與電池：</b>翼飛 Borg Winner AIO 飛控含三款端子線、整組一價；飛控下單前確認孔距與接收機，馬達只買細軸／T 型三孔槳座（粗軸 5mm 不是足球馬達）；Fullsend 850mAh 4S 電池為 XT30U-F 插頭。</li>
@@ -1025,6 +1093,11 @@ html,body{overflow-x:clip}
 
 <div class="overlay" id="overlay"></div>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截圖大圖">
+<button type="button" class="lb-close" id="lb-close" aria-label="關閉大圖">✕</button>
+<div><img id="lb-img" alt="訂單截圖大圖"><div class="lb-cap" id="lb-cap"></div></div>
+</div>
+
 <!-- product detail sheet -->
 <section class="sheet detail-sheet" id="detail-sheet" role="dialog" aria-modal="true" aria-labelledby="detail-name" hidden>
 <div class="detail-thumb" id="detail-thumb"></div>
@@ -1048,6 +1121,7 @@ html,body{overflow-x:clip}
 <div class="detail-swatch" id="detail-swatch"></div>
 </label>
 </div>
+<div class="price-source" id="detail-source" hidden></div>
 <div class="detail-warn" id="detail-warn"></div>
 </div>
 <div class="sheet-foot">
@@ -1289,6 +1363,44 @@ var ITEMS = [
 ];
 /* GEMFAN 51466：一張卡、9 個顏色／包裝選項。沒有各色實品圖，用色塊標示，
 不拿翡翠綠照片冒充其他顏色；每個選項是獨立購物車明細，可同時訂多種顏色 */
+
+/* 真實人民幣未用券參考價（2026-12-14 查證，來源為大陸官網／經銷／1688 公開標價；
+   查不到確定人民幣價的品項保留美元參考價或價格待確認，不捏造合作價） */
+var PRICE_SOURCES = {
+"tmotor-f1408":[89,"https://www.ligpower.com/cn/product/f1408-2-fpv-motor.html","LIGPOWER 官方商城"],
+"tmotor-f1507":[89,"https://www.ligpower.com/cn/product/f1507-kv3800-fpv-motor.html","LIGPOWER 官方商城（KV3800）"],
+"tmotor-p1604":[89,"https://www.ligpower.com/cn/product/p1604-kv3800-fpv-motor.html","LIGPOWER 官方商城"],
+"commando-v2":[859,"https://shop.iflight.com/cn/Commando8-V2-Pro551","iFlight 翼飛官方商城標價"],
+"commando-pro":[999,"https://shop.iflight.com/cn/Commando8-Pro549","iFlight 翼飛官方商城標價"],
+"radiomaster-boxer":[580,"https://tw.1688.com/item/-667076D2A3BFD8C6F7.html","1688 深圳市乐航飞科技"],
+"radiomaster-tx16s":[1290,"https://detail.1688.com/offer/834025399517.html","1688 深圳市浩业模型科技"],
+"jumper-t15":[748.9,"https://detail.1688.com/offer/1086669158751.html","1688 深圳市智造翼科技"],
+"jumper-t14-hall":[560.5,"https://tw.1688.com/item/-B4F3BBACCFE8BBFA.html","1688 公開標價（Hall 版）"],
+"radiolink-t12d":[359,"https://tw.1688.com/item/-D3CDBFD820B7C9BBFA.html","1688 奎文区北苑天子模型商行"],
+"charger-608ac":[350,"https://mxzdy.com/m/p_electric/electric_14706.html","模型总动员网"],
+"charger-d6pro":[640,"https://mxzdy.com/m/p_electric/electric_13861.html","模型总动员网"],
+"charger-t6":[230,"http://tw.1688.com/item/-33303077B5E7B3D8B3E4B5E7C6F7.html","1688 深圳市古贝科技"],
+"charger-m6dac":[500,"http://tw.1688.com/item/-D5FDB8BABCABD6C7C4DCB3E4B5E7C6F7.html","1688 湖北荆州玛雅泰克"],
+"charger-b6neo":[160,"https://tw.1688.com/item/-B3E4B5E7C6F7BCECB2E2C6F7.html","1688 深圳市久航科技"],
+"charger-m4pocket":[170,"https://tw.1688.com/item/-B6E0B9A6C4DCC6BDBAE2B3E4C6F7.html","1688 公開標價"],
+"prop-gemfan-2828":[18,"https://tw.1688.com/item/-B4A9D4BDBBFAC2DDD0FDBDB0.html","1688 深圳市海龙王模型科技（每袋）"],
+"prop-gemfan-2826":[8.5,"https://tw.1688.com/item/-33D2B6C2DDD0.html","1688 东阳市闪焰电子商务商行（每盒）"],
+"prop-gemfan-3029":[12,"https://detail.1688.com/offer/1037124190141.html","1688 成都市凯曼卓科技（每套）"],
+"happymodel-ex1404":[60,"https://tw.1688.com/item/-D2A1B0DAB5E7BBFA.html","1688 深圳市天穹智飞科技"],
+"xt60-xt30-adapter":[3.5,"https://www.1688.com/chanpin/-CDB720B7C9BBFA.html","1688 东莞市沸点科技"],
+"lipo-safety-bag":[19,"https://tw.1688.com/item/-BABDC4A3B5E7B3D8B4FC.html","1688 公開標價（中型）"]
+};
+ITEMS.forEach(function(it){
+var src = PRICE_SOURCES[it.id];
+if(!src) return;
+it.market = src[0]; it.coop = src[0];
+delete it.usd; it.priceTBD = false;
+it.priceLabel = "參考價（未用券）";
+it.priceSource = {url:src[1], shop:src[2], date:"2026-12-14"};
+it.spec = it.spec.replace(/，?US\$[0-9.]+/g,"").replace(/官網價|參考價/g,"").replace(/價格待確認/g,"").replace(/，\s*。/g,"。").replace(/，，/g,"，").replace(/，。/g,"。").replace(/，$/g,"").replace(/\s+（/g,"（");
+it.note = "人民幣未用券參考價 <b>¥" + src[0] + "</b>（" + src[2] + "，2026-12-14 查證），台幣為匯率估算，實付以老師下單截圖為準。" + (it.note ? "<br>" + it.note.replace(/<b>US\$[0-9.]+<\/b>/g,"").replace(/官網價|參考價/g,"原美元參考價") : "");
+});
+
 var GEMFAN_OPTIONS = [
 {id:"gemfan-51466-grey", label:"午夜灰・單包", desc:"單包 2 對（2正2反），午夜灰", market:9.6, price:6.4, swatch:"#4b5563"},
 {id:"gemfan-51466-green", label:"翡翠綠・單包", desc:"單包 2 對（2正2反），翡翠綠", market:9.6, price:6.4, swatch:"#0fbfa8"},
@@ -1470,7 +1582,7 @@ function unitPrice(it){ return it.coop > 0 ? it.coop : 0;}
 function priceLabel(it){
 if(it.custom) return "參考價（淘寶）";
 if(hasCoop(it)) return "合作優惠價";
-if(it.usd) return it.priceLabel || "參考價";
+if(it.priceLabel) return it.priceLabel;
 return "參考價";
 }
 function offPct(it){ var pct = (1 - it.coop / it.market) * 100; return pct < 1 ? pct.toFixed(1) : Math.round(pct);}
@@ -1585,7 +1697,7 @@ priceHtml = '<div class="price-main"><span class="now">' + fmtRMB(it.coop) + '</
 '<div class="price-twd">約 <b>' + fmtTWD(it.coop) + '</b>・省 ' + fmtRMB(it.market - it.coop) + '・老師確認</div>';
 } else {
 priceHtml = '<div class="price-main"><span class="now">' + fmtRMB(unitPrice(it)) + '</span>' +
-'<span class="was">參考價</span></div>' +
+'<span class="was">' + priceLabel(it) + '</span></div>' +
 '<div class="price-twd">約 <b>' + fmtTWD(unitPrice(it)) + '</b>・老師確認</div>';
 }
 card.innerHTML =
@@ -1788,6 +1900,16 @@ $("detail-cat").textContent = it.collection ? (it.collection + "集合") : it.ca
 $("detail-name").textContent = it.name;
 $("detail-spec").textContent = it.spec;
 $("detail-warn").innerHTML = compatNote(it);
+var srcBox = $("detail-source");
+if(it.priceSource){
+srcBox.hidden = false;
+srcBox.innerHTML = "價格來源（" + it.priceSource.date + " 查證，未用券標價）：" + it.priceSource.shop + ' <a href="' + it.priceSource.url + '" target="_blank" rel="noopener noreferrer">' + it.priceSource.url + "</a>";
+} else if(it.usd){
+srcBox.hidden = false;
+srcBox.textContent = "此品項查不到確定人民幣售價，保留美元參考價 " + fmtUSD(it.usd) + "，台幣概算、老師確認；不附來源連結。";
+} else {
+srcBox.hidden = true; srcBox.innerHTML = "";
+}
 var optBox = $("detail-option"), optSel = $("detail-option-select");
 hideErr("err-detail-option");
 if(it.optionChoices){
@@ -2808,7 +2930,19 @@ var rawTime = o.time !== undefined ? o.time : (o.timestamp || o.timeText || "");
 var t = parseOrderTime(rawTime);
 var lines = orderItemsLines(o.items);
 var name = String(o.name || "（未填姓名）");
+var screenshots = Array.isArray(o.screenshots) ? o.screenshots.filter(function(x){ return x && (x.url || x.dataUrl);}) : [];
+var progress = Array.isArray(o.progress) ? o.progress : [];
+var paidRaw = (o.paid && typeof o.paid === "object") ? o.paid : {};
 return {
+kind: String(o.kind || o.type || "").trim(),
+trackingNo: String(o.trackingNo || o.tracking || "").trim(),
+taobaoOrderNo: String(o.taobaoOrderNo || "").trim(),
+pieces: o.pieces || "",
+weightKg: o.weightKg || o.weight || "",
+stage: String(o.stage || "").trim(),
+progress: progress,
+screenshots: screenshots,
+paid: {goods:Number(paidRaw.goods)||0, freight:Number(paidRaw.freight)||0, tax:Number(paidRaw.tax)||0},
 name: name,
 className: String(o.className || o.class || ""),
 status: String(o.status || "").trim() || "待確認",
@@ -2897,7 +3031,7 @@ var kw = ordersKeyword.trim().toLowerCase();
 var shown = ordersData.filter(function(o){
 if(ordersStatusFilter !== "全部" && o.status !== ordersStatusFilter) return false;
 if(!kw) return true;
-var hay = (o.name + " " + o.className + " " + o.status + " " + o.note + " " +
+var hay = (o.name + " " + o.className + " " + o.status + " " + o.note + " " + o.trackingNo + " " + o.taobaoOrderNo + " " +
 o.lines.join(" ")).toLowerCase();
 return hay.indexOf(kw) !== -1;
 });
@@ -2963,6 +3097,17 @@ twd.textContent = "約 NT$" + o.totalTWD.toLocaleString("zh-TW");
 total.appendChild(lbl); total.appendChild(cny); total.appendChild(twd);
 card.appendChild(total);
 
+if(o.kind === "forwarding"){
+var kindEl = document.createElement("span"); kindEl.className = "memo-kind";
+kindEl.textContent = "代集運"; top.appendChild(kindEl);
+}
+if(o.trackingNo){
+var trackEl = document.createElement("div"); trackEl.className = "memo-track";
+trackEl.textContent = "快遞單號：" + o.trackingNo + (o.pieces ? "（預估 " + o.pieces + " 件）" : "") + (o.weightKg ? "・重量 " + o.weightKg + " kg" : "");
+card.appendChild(trackEl);
+}
+card.appendChild(buildProgressBox(o));
+
 var copyBtn = document.createElement("button");
 copyBtn.type = "button"; copyBtn.className = "memo-copy";
 copyBtn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>複製這張訂單';
@@ -2990,6 +3135,32 @@ signal: controller ? controller.signal : undefined
 }).then(function(r){ if(timer) clearTimeout(timer); return r;},
 function(e){ if(timer) clearTimeout(timer); throw e;});
 }
+
+/* ---- 代集運登記 ---- */
+$("fwd-submit").addEventListener("click", function(){
+var name = $("fwd-name").value.trim(), cls = $("fwd-class").value.trim(),
+item = $("fwd-item").value.trim(), tracking = $("fwd-tracking").value.trim(),
+orderNo = $("fwd-orderno").value.trim(), pieces = parseInt($("fwd-pieces").value, 10);
+var ok = true;
+[["err-fwd-name", !!name], ["err-fwd-class", !!cls], ["err-fwd-item", !!item],
+["err-fwd-tracking", !!tracking], ["err-fwd-pieces", pieces >= 1 && pieces <= 50]].forEach(function(pair){
+if(pair[1]) hideErr(pair[0]); else { showErr(pair[0]); ok = false;}
+});
+if(!ok){ toast("代集運登記有欄位未填，快遞單號必填。"); return; }
+var btn = $("fwd-submit"); btn.disabled = true; btn.textContent = "送出中…";
+postAdmin({type:"forwarding", kind:"forwarding", name:name, className:cls, item:item,
+trackingNo:tracking, taobaoOrderNo:orderNo, pieces:pieces, status:"待到倉"})
+.then(function(){
+var st = $("fwd-status"); st.className = "paste-status ok show";
+st.textContent = "已送出代集運登記（單號 " + tracking + "）。到倉與費用會更新在學生訂購清單；若清單沒出現，請截圖傳給老師確認後台。";
+toast("代集運登記已送出。");
+loadOrders();
+}).catch(function(){
+var st = $("fwd-status"); st.className = "paste-status errbox show";
+st.textContent = "送出失敗，可能是網路問題，請再試一次；資料還保留在欄位裡。";
+}).then(function(){ btn.disabled = false; btn.textContent = "送出代集運登記";});
+});
+
 function runAdmin(o, action, newStatus, setBusy){
 if(!isAdmin()) return;
 setBusy(true);
@@ -3034,6 +3205,188 @@ toast(timedOut ? "操作逾時，結果未確認，請按「重新整理」看�
 renderOrders();
 });
 }
+
+var ORDER_STAGES = ["學生下單","老師收到訂單","老師下單刷卡付款","快遞寄出","到集運倉","集運倉打包加稅金","寄出台灣","到貨取貨結案"];
+var FWD_STAGES = ["登記","到倉","打包加稅金","寄出","取貨"];
+function stagesFor(o){ return o.kind === "forwarding" ? FWD_STAGES : ORDER_STAGES; }
+function currentStageIndex(o){
+var stages = stagesFor(o);
+if(o.stage && stages.indexOf(o.stage) !== -1) return stages.indexOf(o.stage);
+var done = 0;
+o.progress.forEach(function(pr){ if(pr && pr.stage && stages.indexOf(pr.stage) !== -1) done = Math.max(done, stages.indexOf(pr.stage));});
+if(done > 0) return done;
+var st = o.status;
+if(o.kind === "forwarding"){
+if(/取貨|結案/.test(st)) return 4;
+if(/打包|出貨|寄出/.test(st)) return /寄出|出貨/.test(st) ? 3 : 2;
+if(/待到倉/.test(st)) return 0;
+if(/到倉/.test(st)) return 1;
+return 0;
+}
+if(/取貨|結案/.test(st)) return 7;
+if(/到貨/.test(st)) return 6;
+if(/已付款/.test(st)) return 2;
+if(/已下單/.test(st)) return 2;
+if(/待分析|待確認/.test(st)) return 1;
+return 0;
+}
+function buildProgressBox(o){
+var box = document.createElement("details"); box.className = "progress-box";
+var sum = document.createElement("summary");
+var stages = stagesFor(o), cur = currentStageIndex(o);
+sum.textContent = "進度與截圖（目前：" + stages[cur] + "）";
+box.appendChild(sum);
+var paidTotal = o.paid.goods + o.paid.freight + o.paid.tax;
+if(paidTotal > 0){
+var fees = document.createElement("div"); fees.className = "memo-fees";
+fees.innerHTML = "實付（老師截圖為準）：商品 " + fmtRMB(o.paid.goods) + "＋集運運費 " + fmtRMB(o.paid.freight) + "＋稅金 " + fmtRMB(o.paid.tax) + " ＝ <b>" + fmtRMB(paidTotal) + "</b>（約 " + fmtTWD(paidTotal) + "）";
+box.appendChild(fees);
+}
+var ul = document.createElement("ul"); ul.className = "timeline";
+stages.forEach(function(stage, i){
+var li = document.createElement("li");
+li.className = i < cur ? "done" : (i === cur ? "current" : "");
+li.appendChild(document.createTextNode(stage));
+var pr = null;
+o.progress.forEach(function(x){ if(x && x.stage === stage) pr = x;});
+if(pr && pr.time){
+var t = document.createElement("span"); t.className = "t-time";
+t.textContent = parseOrderTime(pr.time).text; li.appendChild(t);
+} else if(i === 0 && o.timeText){
+var t0 = document.createElement("span"); t0.className = "t-time";
+t0.textContent = o.timeText; li.appendChild(t0);
+}
+if(pr && pr.note){
+var n = document.createElement("span"); n.className = "t-note";
+n.textContent = pr.note; li.appendChild(n);
+}
+ul.appendChild(li);
+});
+box.appendChild(ul);
+if(o.screenshots.length){
+var gal = document.createElement("div"); gal.className = "gallery";
+o.screenshots.forEach(function(shot){
+var fig = document.createElement("figure");
+var btn = document.createElement("button"); btn.type = "button";
+btn.setAttribute("aria-label", "看大圖：" + (shot.type || "截圖"));
+var img = document.createElement("img");
+img.src = shot.url || shot.dataUrl; img.alt = (shot.type || "訂單") + "截圖"; img.loading = "lazy";
+btn.appendChild(img);
+btn.addEventListener("click", function(){ openLightbox(img.src, shot.type || "截圖");});
+var cap = document.createElement("figcaption");
+cap.textContent = shot.type || "截圖";
+fig.appendChild(btn); fig.appendChild(cap); gal.appendChild(fig);
+});
+box.appendChild(gal);
+} else {
+var none = document.createElement("div"); none.className = "memo-note-text";
+none.textContent = "老師尚未上傳截圖，下單／集運後會貼在這裡。";
+box.appendChild(none);
+}
+return box;
+}
+function openLightbox(src, cap){
+$("lb-img").src = src;
+$("lb-cap").textContent = cap;
+$("lightbox").classList.add("show");
+}
+$("lb-close").addEventListener("click", function(){ $("lightbox").classList.remove("show");});
+$("lightbox").addEventListener("click", function(ev){ if(ev.target === $("lightbox")) $("lightbox").classList.remove("show");});
+function compressImage(file){
+return new Promise(function(resolve, reject){
+var reader = new FileReader();
+reader.onload = function(){
+var img = new Image();
+img.onload = function(){
+var max = 1280, scale = Math.min(1, max / Math.max(img.width, img.height));
+var canvas = document.createElement("canvas");
+canvas.width = Math.round(img.width * scale); canvas.height = Math.round(img.height * scale);
+canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+resolve(canvas.toDataURL("image/jpeg", 0.72));
+};
+img.onerror = reject;
+img.src = reader.result;
+};
+reader.onerror = reject;
+reader.readAsDataURL(file);
+});
+}
+function postAdminExtra(o, action, extra, btn){
+btn.disabled = true;
+var payload = {type:"admin", token:adminToken, action:action, time:o.isoTime, name:o.name, trackingNo:o.trackingNo || ""};
+Object.keys(extra).forEach(function(k){ payload[k] = extra[k];});
+postAdmin(payload).then(function(){
+toast("已送出後台，重新整理清單確認是否生效（截圖／進度功能需後台更新後才會顯示）。");
+return loadOrders();
+}).catch(function(){ toast("送出失敗，請檢查網路再試一次。");})
+.then(function(){ btn.disabled = false;});
+}
+function buildAdminExtra(o){
+var wrap = document.createElement("div"); wrap.className = "admin-extra";
+var stages = stagesFor(o), cur = currentStageIndex(o);
+var adv = document.createElement("button"); adv.type = "button";
+adv.textContent = cur < stages.length - 1 ? "推進進度 → " + stages[cur + 1] : "進度已到最後階段";
+adv.disabled = cur >= stages.length - 1;
+adv.addEventListener("click", function(){
+postAdminExtra(o, "advanceStage", {stage:stages[cur + 1], stageTime:new Date().toISOString()}, adv);
+});
+wrap.appendChild(adv);
+var typeSel = document.createElement("select");
+typeSel.setAttribute("aria-label", "截圖類型");
+["下單付款","集運打包","運費稅金","其他"].forEach(function(t){
+var op = document.createElement("option"); op.value = t; op.textContent = "截圖類型：" + t; typeSel.appendChild(op);
+});
+wrap.appendChild(typeSel);
+var file = document.createElement("input");
+file.type = "file"; file.accept = "image/*"; file.multiple = true;
+file.setAttribute("aria-label", "上傳截圖（可多張）");
+wrap.appendChild(file);
+var upBtn = document.createElement("button"); upBtn.type = "button";
+upBtn.textContent = "上傳截圖（可多張，自動壓縮）";
+upBtn.addEventListener("click", function(){
+if(!file.files.length){ toast("請先選截圖照片。"); return; }
+upBtn.disabled = true; upBtn.textContent = "壓縮上傳中…";
+Promise.all(Array.prototype.map.call(file.files, compressImage)).then(function(urls){
+var shots = urls.map(function(u){ return {type:typeSel.value, dataUrl:u};});
+postAdminExtra(o, "addScreenshots", {screenshots:shots}, upBtn);
+upBtn.textContent = "上傳截圖（可多張，自動壓縮）";
+}).catch(function(){ upBtn.disabled = false; toast("照片讀取失敗，請換一張再試。");});
+});
+wrap.appendChild(upBtn);
+var paidRow = document.createElement("div"); paidRow.className = "paid-row";
+function paidInput(ph, val){
+var inp = document.createElement("input");
+inp.type = "text"; inp.inputMode = "decimal"; inp.placeholder = ph;
+inp.setAttribute("aria-label", ph);
+if(val) inp.value = val;
+paidRow.appendChild(inp); return inp;
+}
+var gIn = paidInput("商品實付¥", o.paid.goods);
+var fIn = paidInput("集運運費¥", o.paid.freight);
+var tIn = paidInput("稅金¥", o.paid.tax);
+wrap.appendChild(paidRow);
+var wIn = null;
+if(o.kind === "forwarding"){
+wIn = document.createElement("input");
+wIn.type = "text"; wIn.inputMode = "decimal"; wIn.placeholder = "重量 kg";
+wIn.setAttribute("aria-label", "重量 kg");
+if(o.weightKg) wIn.value = o.weightKg;
+wrap.appendChild(wIn);
+}
+var saveBtn = document.createElement("button"); saveBtn.type = "button";
+saveBtn.textContent = "儲存實付金額" + (o.kind === "forwarding" ? "與重量" : "");
+saveBtn.addEventListener("click", function(){
+var extra = {paid:{goods:Number(gIn.value)||0, freight:Number(fIn.value)||0, tax:Number(tIn.value)||0}};
+if(wIn) extra.weightKg = Number(wIn.value) || 0;
+postAdminExtra(o, "setPaid", extra, saveBtn);
+});
+wrap.appendChild(saveBtn);
+var hint = document.createElement("span"); hint.className = "admin-note";
+hint.textContent = "截圖／進度／實付需後台（Apps Script）更新支援後才會存檔顯示。";
+wrap.appendChild(hint);
+return wrap;
+}
+
 function buildAdminControls(o){
 var box = document.createElement("div"); box.className = "memo-admin";
 var lbl = document.createElement("span"); lbl.className = "admin-label";
@@ -3102,6 +3455,7 @@ return;
 disarm();
 runAdmin(o, "delete", "", setBusy);
 });
+box.appendChild(buildAdminExtra(o));
 return box;
 }
 function updateAdminUI(){
